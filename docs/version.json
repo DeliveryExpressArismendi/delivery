@@ -1,9 +1,9 @@
 {
-  "version": 139,
-  "releaseTag": "v1.0.139",
+  "version": 140,
+  "releaseTag": "v1.0.140",
   "stateHash": "e34c17e94ce7",
-  "updatedAt": "2026-11-28T12:16:11.877Z",
-  "generatedAt": "2026-11-28T12:16:11.877Z",
+  "updatedAt": "2026-11-28T21:28:35.391Z",
+  "generatedAt": "2026-11-28T21:28:35.391Z",
   "generatedBy": "github-actions-robot",
   "summary": {
     "exchangeRateBsPerUsd": 1200,
