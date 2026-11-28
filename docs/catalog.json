@@ -1,7 +1,7 @@
 {
   "version": 140,
   "releaseTag": "v1.0.140",
-  "updatedAt": "2026-11-28T21:28:35.391Z",
+  "updatedAt": "2026-11-28T21:32:10.089Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -88,7 +88,8 @@
       "iconKey": "moto",
       "isOpen": true,
       "webUrl": "",
-      "imageUrl": "https://i.ibb.co/4ZRLFqGd/caja-de-la-entrega-de-la-motocicleta-86078522.jpg"
+      "imageUrl": "https://i.ibb.co/4ZRLFqGd/caja-de-la-entrega-de-la-motocicleta-86078522.jpg",
+      "chargeDelivery": false
     }
   ],
   "menuItems": [
@@ -931,6 +932,5 @@
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/zhpFqz3d/Screenshot-2026-11-21-21-22-01-415-com-miui-gallery-edit.jpg"
     }
-  ],
-  "stateHash": "e34c17e94ce7"
+  ]
 }
