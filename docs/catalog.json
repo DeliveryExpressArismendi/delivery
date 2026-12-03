@@ -1,7 +1,7 @@
 {
   "version": 141,
   "releaseTag": "v1.0.141",
-  "updatedAt": "2026-12-03T15:43:17.403Z",
+  "updatedAt": "2026-12-03T15:43:23.968Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -452,7 +452,7 @@
       "name": "Bombas de arequipe",
       "category": "Bomba",
       "description": "",
-      "priceUsd": 1,
+      "priceUsd": 2,
       "ingredients": [],
       "iconKey": "dulces",
       "isPopular": false,
