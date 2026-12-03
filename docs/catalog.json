@@ -1,7 +1,7 @@
 {
   "version": 141,
   "releaseTag": "v1.0.141",
-  "updatedAt": "2026-11-28T21:32:22.353Z",
+  "updatedAt": "2026-12-03T15:43:17.403Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -437,7 +437,7 @@
       "name": "Bombas de Cholate",
       "category": "Bomba",
       "description": "",
-      "priceUsd": 1,
+      "priceUsd": 2,
       "ingredients": [],
       "iconKey": "dulces",
       "isPopular": false,
@@ -932,6 +932,5 @@
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/zhpFqz3d/Screenshot-2026-11-21-21-22-01-415-com-miui-gallery-edit.jpg"
     }
-  ],
-  "stateHash": "3ef5981c8f71"
+  ]
 }
