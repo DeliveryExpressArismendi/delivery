@@ -1,7 +1,7 @@
 {
   "version": 141,
   "releaseTag": "v1.0.141",
-  "updatedAt": "2026-12-03T15:43:29.187Z",
+  "updatedAt": "2026-12-03T15:43:50.854Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -579,7 +579,7 @@
       "name": "Torta PEQUEÑA CHOCOLATE",
       "category": "Torta",
       "description": "",
-      "priceUsd": 1,
+      "priceUsd": 2,
       "ingredients": [],
       "iconKey": "dulces",
       "isPopular": false,
