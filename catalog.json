@@ -1,7 +1,7 @@
 {
-  "version": 141,
-  "releaseTag": "v1.0.141",
-  "updatedAt": "2026-11-28T21:32:22.353Z",
+  "version": 142,
+  "releaseTag": "v1.0.142",
+  "updatedAt": "2026-12-03T15:44:16.218Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -437,7 +437,7 @@
       "name": "Bombas de Cholate",
       "category": "Bomba",
       "description": "",
-      "priceUsd": 1,
+      "priceUsd": 2,
       "ingredients": [],
       "iconKey": "dulces",
       "isPopular": false,
@@ -452,7 +452,7 @@
       "name": "Bombas de arequipe",
       "category": "Bomba",
       "description": "",
-      "priceUsd": 1,
+      "priceUsd": 2,
       "ingredients": [],
       "iconKey": "dulces",
       "isPopular": false,
@@ -467,7 +467,7 @@
       "name": "Bombas de Crema Pastelera",
       "category": "Bomba",
       "description": "",
-      "priceUsd": 1,
+      "priceUsd": 2,
       "ingredients": [],
       "iconKey": "dulces",
       "isPopular": false,
@@ -579,7 +579,7 @@
       "name": "Torta PEQUEÑA CHOCOLATE",
       "category": "Torta",
       "description": "",
-      "priceUsd": 1,
+      "priceUsd": 2,
       "ingredients": [],
       "iconKey": "dulces",
       "isPopular": false,
@@ -933,5 +933,5 @@
       "imageUrl": "https://i.ibb.co/zhpFqz3d/Screenshot-2026-11-21-21-22-01-415-com-miui-gallery-edit.jpg"
     }
   ],
-  "stateHash": "3ef5981c8f71"
+  "stateHash": "2db5b6efde67"
 }
