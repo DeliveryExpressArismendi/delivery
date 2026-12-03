@@ -1,7 +1,7 @@
 {
   "version": 141,
   "releaseTag": "v1.0.141",
-  "updatedAt": "2026-12-03T15:43:23.968Z",
+  "updatedAt": "2026-12-03T15:43:29.187Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -467,7 +467,7 @@
       "name": "Bombas de Crema Pastelera",
       "category": "Bomba",
       "description": "",
-      "priceUsd": 1,
+      "priceUsd": 2,
       "ingredients": [],
       "iconKey": "dulces",
       "isPopular": false,
