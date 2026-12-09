@@ -1,7 +1,7 @@
 {
   "version": 146,
   "releaseTag": "v1.0.146",
-  "updatedAt": "2026-12-09T02:14:10.271Z",
+  "updatedAt": "2026-12-09T02:14:31.899Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -974,7 +974,21 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/mVHCMXZt/images-3.jpg"
+    },
+    {
+      "id": "item_1796782457553",
+      "storeId": "store_1796782238089",
+      "name": "CAJA DE ZULIA",
+      "category": "Hamburguesas",
+      "description": "",
+      "priceUsd": 30,
+      "ingredients": [],
+      "iconKey": "burger",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/SDZCDCDc/44002964ca.jpg"
     }
-  ],
-  "stateHash": "3cbfed10b880"
+  ]
 }
