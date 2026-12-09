@@ -1,7 +1,7 @@
 {
-  "version": 149,
-  "releaseTag": "v1.0.149",
-  "updatedAt": "2026-12-09T02:28:06.988Z",
+  "version": 150,
+  "releaseTag": "v1.0.150",
+  "updatedAt": "2026-12-09T02:28:19.589Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1005,5 +1005,6 @@
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/wvNBh3q/44004126ca.jpg"
     }
-  ]
+  ],
+  "stateHash": "f38de04c7107"
 }
