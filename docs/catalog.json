@@ -1,7 +1,7 @@
 {
   "version": 143,
   "releaseTag": "v1.0.143",
-  "updatedAt": "2026-12-09T02:10:52.991Z",
+  "updatedAt": "2026-12-09T02:12:18.604Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -100,7 +100,7 @@
       "rating": "5.0",
       "iconKey": "burger",
       "webUrl": "",
-      "imageUrl": "",
+      "imageUrl": "https://i.ibb.co/JRYv771D/Old-logo-Cervecer-a-Polar-1945-Venezuela.png",
       "chargeDelivery": true,
       "isOpen": true
     }
@@ -945,6 +945,5 @@
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/zhpFqz3d/Screenshot-2026-11-21-21-22-01-415-com-miui-gallery-edit.jpg"
     }
-  ],
-  "stateHash": "fde0ee463629"
+  ]
 }
