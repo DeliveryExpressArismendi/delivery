@@ -1,7 +1,7 @@
 {
-  "version": 150,
-  "releaseTag": "v1.0.150",
-  "updatedAt": "2026-12-09T02:28:19.589Z",
+  "version": 151,
+  "releaseTag": "v1.0.151",
+  "updatedAt": "2026-12-09T02:29:55.108Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -964,7 +964,7 @@
       "id": "item_1796782424123",
       "storeId": "store_1796782238089",
       "name": "CAJA DE NEGRA",
-      "category": "Hamburguesas",
+      "category": "CERVEZA",
       "description": "",
       "priceUsd": 30,
       "ingredients": [],
@@ -979,7 +979,7 @@
       "id": "item_1796782457553",
       "storeId": "store_1796782238089",
       "name": "CAJA DE ZULIA",
-      "category": "Hamburguesas",
+      "category": "CERVEZA",
       "description": "",
       "priceUsd": 30,
       "ingredients": [],
@@ -994,7 +994,7 @@
       "id": "item_1796782487345",
       "storeId": "store_1796782238089",
       "name": "CAJA SOLERA AZUL",
-      "category": "Hamburguesas",
+      "category": "CERVEZA",
       "description": "",
       "priceUsd": 30,
       "ingredients": [],
@@ -1006,5 +1006,5 @@
       "imageUrl": "https://i.ibb.co/wvNBh3q/44004126ca.jpg"
     }
   ],
-  "stateHash": "f38de04c7107"
+  "stateHash": "2175a57a5bb3"
 }
