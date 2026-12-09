@@ -1,7 +1,7 @@
 {
-  "version": 142,
-  "releaseTag": "v1.0.142",
-  "updatedAt": "2026-12-03T15:44:16.218Z",
+  "version": 143,
+  "releaseTag": "v1.0.143",
+  "updatedAt": "2026-12-09T02:10:52.991Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -90,6 +90,19 @@
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/4ZRLFqGd/caja-de-la-entrega-de-la-motocicleta-86078522.jpg",
       "chargeDelivery": false
+    },
+    {
+      "id": "store_1796782238089",
+      "name": "CERVEZAS",
+      "badge": "Nuevo Local",
+      "tagline": "Productos variados y delivery express",
+      "etaMinutes": "ABIERTO",
+      "rating": "5.0",
+      "iconKey": "burger",
+      "webUrl": "",
+      "imageUrl": "",
+      "chargeDelivery": true,
+      "isOpen": true
     }
   ],
   "menuItems": [
@@ -933,5 +946,5 @@
       "imageUrl": "https://i.ibb.co/zhpFqz3d/Screenshot-2026-11-21-21-22-01-415-com-miui-gallery-edit.jpg"
     }
   ],
-  "stateHash": "2db5b6efde67"
+  "stateHash": "fde0ee463629"
 }
