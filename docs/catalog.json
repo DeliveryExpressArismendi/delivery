@@ -1,7 +1,7 @@
 {
   "version": 150,
   "releaseTag": "v1.0.150",
-  "updatedAt": "2026-12-09T02:29:19.253Z",
+  "updatedAt": "2026-12-09T02:29:28.443Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -979,7 +979,7 @@
       "id": "item_1796782457553",
       "storeId": "store_1796782238089",
       "name": "CAJA DE ZULIA",
-      "category": "Hamburguesas",
+      "category": "CERVEZA",
       "description": "",
       "priceUsd": 30,
       "ingredients": [],
