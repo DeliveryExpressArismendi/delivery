@@ -1,7 +1,7 @@
 {
-  "version": 144,
-  "releaseTag": "v1.0.144",
-  "updatedAt": "2026-12-09T02:12:32.959Z",
+  "version": 145,
+  "releaseTag": "v1.0.145",
+  "updatedAt": "2026-12-09T02:13:22.692Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -944,7 +944,22 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/zhpFqz3d/Screenshot-2026-11-21-21-22-01-415-com-miui-gallery-edit.jpg"
+    },
+    {
+      "id": "item_1796782341022",
+      "storeId": "store_1796782238089",
+      "name": "CAJA DE LITH",
+      "category": "General",
+      "description": "",
+      "priceUsd": 30,
+      "ingredients": [],
+      "iconKey": "burger",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/bjHf6FHj/images-4.jpg"
     }
   ],
-  "stateHash": "88f626622ab5"
+  "stateHash": "5cdf3c7cedc8"
 }
