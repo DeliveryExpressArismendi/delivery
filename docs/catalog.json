@@ -1,7 +1,7 @@
 {
   "version": 147,
   "releaseTag": "v1.0.147",
-  "updatedAt": "2026-12-09T02:14:44.209Z",
+  "updatedAt": "2026-12-09T02:14:59.811Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -989,7 +989,21 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/SDZCDCDc/44002964ca.jpg"
+    },
+    {
+      "id": "item_1796782487345",
+      "storeId": "store_1796782238089",
+      "name": "CAJA SOLERA AZUL",
+      "category": "Hamburguesas",
+      "description": "",
+      "priceUsd": 30,
+      "ingredients": [],
+      "iconKey": "burger",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/wvNBh3q/44004126ca.jpg"
     }
-  ],
-  "stateHash": "6addb0981e34"
+  ]
 }
