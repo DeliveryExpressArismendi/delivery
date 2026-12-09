@@ -1,7 +1,7 @@
 {
   "version": 148,
   "releaseTag": "v1.0.148",
-  "updatedAt": "2026-12-09T02:15:14.111Z",
+  "updatedAt": "2026-12-09T02:16:27.388Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -95,7 +95,7 @@
       "id": "store_1796782238089",
       "name": "CERVEZAS",
       "badge": "Nuevo Local",
-      "tagline": "Productos variados y delivery express",
+      "tagline": "TODO TIPO DE LICOR",
       "etaMinutes": "ABIERTO",
       "rating": "5.0",
       "iconKey": "burger",
@@ -1005,6 +1005,5 @@
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/wvNBh3q/44004126ca.jpg"
     }
-  ],
-  "stateHash": "283f8faea29e"
+  ]
 }
