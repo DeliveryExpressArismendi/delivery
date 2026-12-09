@@ -1,7 +1,7 @@
 {
-  "version": 145,
-  "releaseTag": "v1.0.145",
-  "updatedAt": "2026-12-09T02:13:22.692Z",
+  "version": 146,
+  "releaseTag": "v1.0.146",
+  "updatedAt": "2026-12-09T02:14:10.271Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -959,7 +959,22 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/bjHf6FHj/images-4.jpg"
+    },
+    {
+      "id": "item_1796782424123",
+      "storeId": "store_1796782238089",
+      "name": "CAJA DE NEGRA",
+      "category": "Hamburguesas",
+      "description": "",
+      "priceUsd": 30,
+      "ingredients": [],
+      "iconKey": "burger",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/mVHCMXZt/images-3.jpg"
     }
   ],
-  "stateHash": "5cdf3c7cedc8"
+  "stateHash": "3cbfed10b880"
 }
