@@ -1,7 +1,7 @@
 {
   "version": 152,
   "releaseTag": "v1.0.152",
-  "updatedAt": "2026-12-11T15:12:56.413Z",
+  "updatedAt": "2026-12-11T15:13:17.451Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -113,7 +113,7 @@
       "rating": "5.0",
       "iconKey": "burger",
       "webUrl": "",
-      "imageUrl": "",
+      "imageUrl": "https://i.ibb.co/4wWXrYwF/IMG-20261209-WA0046.jpg",
       "chargeDelivery": true,
       "isOpen": true
     }
@@ -1018,6 +1018,5 @@
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/zhpFqz3d/Screenshot-2026-11-21-21-22-01-415-com-miui-gallery-edit.jpg"
     }
-  ],
-  "stateHash": "cd341e20dc26"
+  ]
 }
