@@ -1,7 +1,7 @@
 {
   "version": 151,
   "releaseTag": "v1.0.151",
-  "updatedAt": "2026-12-09T02:29:55.108Z",
+  "updatedAt": "2026-12-11T15:12:42.975Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -101,6 +101,19 @@
       "iconKey": "burger",
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/JRYv771D/Old-logo-Cervecer-a-Polar-1945-Venezuela.png",
+      "chargeDelivery": true,
+      "isOpen": true
+    },
+    {
+      "id": "store_1797001962933",
+      "name": "SALCHIPAPAS",
+      "badge": "Nuevo Local",
+      "tagline": "Comida rápida",
+      "etaMinutes": "ABIERTO",
+      "rating": "5.0",
+      "iconKey": "burger",
+      "webUrl": "",
+      "imageUrl": "",
       "chargeDelivery": true,
       "isOpen": true
     }
@@ -819,6 +832,66 @@
       "imageUrl": "https://i.ibb.co/DDsBjWPx/IMG-20261122-WA0057.jpg"
     },
     {
+      "id": "item_1796782341022",
+      "storeId": "store_1796782238089",
+      "name": "CAJA DE LITH",
+      "category": "CERVEZA",
+      "description": "",
+      "priceUsd": 30,
+      "ingredients": [],
+      "iconKey": "burger",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/bjHf6FHj/images-4.jpg"
+    },
+    {
+      "id": "item_1796782424123",
+      "storeId": "store_1796782238089",
+      "name": "CAJA DE NEGRA",
+      "category": "CERVEZA",
+      "description": "",
+      "priceUsd": 30,
+      "ingredients": [],
+      "iconKey": "burger",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/mVHCMXZt/images-3.jpg"
+    },
+    {
+      "id": "item_1796782457553",
+      "storeId": "store_1796782238089",
+      "name": "CAJA DE ZULIA",
+      "category": "CERVEZA",
+      "description": "",
+      "priceUsd": 30,
+      "ingredients": [],
+      "iconKey": "burger",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/SDZCDCDc/44002964ca.jpg"
+    },
+    {
+      "id": "item_1796782487345",
+      "storeId": "store_1796782238089",
+      "name": "CAJA SOLERA AZUL",
+      "category": "CERVEZA",
+      "description": "",
+      "priceUsd": 30,
+      "ingredients": [],
+      "iconKey": "burger",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/wvNBh3q/44004126ca.jpg"
+    },
+    {
       "id": "pili_hamburguesa_clasica",
       "storeId": "pili_burger",
       "name": "Hamburguesa Normal",
@@ -944,67 +1017,6 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/zhpFqz3d/Screenshot-2026-11-21-21-22-01-415-com-miui-gallery-edit.jpg"
-    },
-    {
-      "id": "item_1796782341022",
-      "storeId": "store_1796782238089",
-      "name": "CAJA DE LITH",
-      "category": "CERVEZA",
-      "description": "",
-      "priceUsd": 30,
-      "ingredients": [],
-      "iconKey": "burger",
-      "isPopular": false,
-      "available": true,
-      "stock": null,
-      "webUrl": "",
-      "imageUrl": "https://i.ibb.co/bjHf6FHj/images-4.jpg"
-    },
-    {
-      "id": "item_1796782424123",
-      "storeId": "store_1796782238089",
-      "name": "CAJA DE NEGRA",
-      "category": "CERVEZA",
-      "description": "",
-      "priceUsd": 30,
-      "ingredients": [],
-      "iconKey": "burger",
-      "isPopular": false,
-      "available": true,
-      "stock": null,
-      "webUrl": "",
-      "imageUrl": "https://i.ibb.co/mVHCMXZt/images-3.jpg"
-    },
-    {
-      "id": "item_1796782457553",
-      "storeId": "store_1796782238089",
-      "name": "CAJA DE ZULIA",
-      "category": "CERVEZA",
-      "description": "",
-      "priceUsd": 30,
-      "ingredients": [],
-      "iconKey": "burger",
-      "isPopular": false,
-      "available": true,
-      "stock": null,
-      "webUrl": "",
-      "imageUrl": "https://i.ibb.co/SDZCDCDc/44002964ca.jpg"
-    },
-    {
-      "id": "item_1796782487345",
-      "storeId": "store_1796782238089",
-      "name": "CAJA SOLERA AZUL",
-      "category": "CERVEZA",
-      "description": "",
-      "priceUsd": 30,
-      "ingredients": [],
-      "iconKey": "burger",
-      "isPopular": false,
-      "available": true,
-      "stock": null,
-      "webUrl": "",
-      "imageUrl": "https://i.ibb.co/wvNBh3q/44004126ca.jpg"
     }
-  ],
-  "stateHash": "2175a57a5bb3"
+  ]
 }
