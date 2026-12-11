@@ -1,7 +1,7 @@
 {
-  "version": 157,
-  "releaseTag": "v1.0.157",
-  "updatedAt": "2026-12-11T15:16:12.554Z",
+  "version": 158,
+  "releaseTag": "v1.0.158",
+  "updatedAt": "2026-12-11T15:17:47.013Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1047,7 +1047,14 @@
       "category": "SALCHIPAPAS",
       "description": "",
       "priceUsd": 6,
-      "ingredients": [],
+      "ingredients": [
+        "Ensalada",
+        "salsa",
+        "pollo",
+        "carne",
+        "chorizo",
+        "papitas queso amarillo"
+      ],
       "iconKey": "burger",
       "isPopular": false,
       "available": true,
@@ -1056,5 +1063,5 @@
       "imageUrl": "https://i.ibb.co/4wWXrYwF/IMG-20261209-WA0046.jpg"
     }
   ],
-  "stateHash": "f16886c695c4"
+  "stateHash": "b0ef9017c0f1"
 }
