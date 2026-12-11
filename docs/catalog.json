@@ -1,7 +1,7 @@
 {
   "version": 158,
   "releaseTag": "v1.0.158",
-  "updatedAt": "2026-12-11T15:17:47.013Z",
+  "updatedAt": "2026-12-11T15:23:46.755Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -892,6 +892,50 @@
       "imageUrl": "https://i.ibb.co/wvNBh3q/44004126ca.jpg"
     },
     {
+      "id": "item_1797001999323",
+      "storeId": "store_1797001962933",
+      "name": "Salchipapa Pequeña",
+      "category": "SALCHIPAPAS",
+      "description": "",
+      "priceUsd": 4,
+      "ingredients": [
+        "Ensalada",
+        "salsa",
+        "pollo",
+        "carne",
+        "chorizo",
+        "papitas queso amarillo"
+      ],
+      "iconKey": "burger",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/4wWXrYwF/IMG-20261209-WA0046.jpg"
+    },
+    {
+      "id": "item_1797002100261",
+      "storeId": "store_1797001962933",
+      "name": "Salchipapa Grande",
+      "category": "SALCHIPAPAS",
+      "description": "",
+      "priceUsd": 6,
+      "ingredients": [
+        "Ensalada",
+        "salsa",
+        "pollo",
+        "carne",
+        "chorizo",
+        "papitas queso amarillo"
+      ],
+      "iconKey": "burger",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/4wWXrYwF/IMG-20261209-WA0046.jpg"
+    },
+    {
       "id": "pili_hamburguesa_clasica",
       "storeId": "pili_burger",
       "name": "Hamburguesa Normal",
@@ -1017,51 +1061,6 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/zhpFqz3d/Screenshot-2026-11-21-21-22-01-415-com-miui-gallery-edit.jpg"
-    },
-    {
-      "id": "item_1797001999323",
-      "storeId": "store_1797001962933",
-      "name": "Salchicha Pequeña",
-      "category": "SALCHIPAPAS",
-      "description": "",
-      "priceUsd": 4,
-      "ingredients": [
-        "Ensalada",
-        "salsa",
-        "pollo",
-        "carne",
-        "chorizo",
-        "papitas queso amarillo"
-      ],
-      "iconKey": "burger",
-      "isPopular": false,
-      "available": true,
-      "stock": null,
-      "webUrl": "",
-      "imageUrl": "https://i.ibb.co/4wWXrYwF/IMG-20261209-WA0046.jpg"
-    },
-    {
-      "id": "item_1797002100261",
-      "storeId": "store_1797001962933",
-      "name": "Salchipapa Grande",
-      "category": "SALCHIPAPAS",
-      "description": "",
-      "priceUsd": 6,
-      "ingredients": [
-        "Ensalada",
-        "salsa",
-        "pollo",
-        "carne",
-        "chorizo",
-        "papitas queso amarillo"
-      ],
-      "iconKey": "burger",
-      "isPopular": false,
-      "available": true,
-      "stock": null,
-      "webUrl": "",
-      "imageUrl": "https://i.ibb.co/4wWXrYwF/IMG-20261209-WA0046.jpg"
     }
-  ],
-  "stateHash": "b0ef9017c0f1"
+  ]
 }
