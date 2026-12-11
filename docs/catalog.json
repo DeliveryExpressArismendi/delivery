@@ -1,7 +1,7 @@
 {
   "version": 155,
   "releaseTag": "v1.0.155",
-  "updatedAt": "2026-12-11T15:14:54.556Z",
+  "updatedAt": "2026-12-11T15:15:40.251Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1039,7 +1039,21 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/4wWXrYwF/IMG-20261209-WA0046.jpg"
+    },
+    {
+      "id": "item_1797002100261",
+      "storeId": "store_1797001962933",
+      "name": "Salchipapa Grande",
+      "category": "SALCHIPAPAS",
+      "description": "",
+      "priceUsd": 6,
+      "ingredients": [],
+      "iconKey": "burger",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/4wWXrYwF/IMG-20261209-WA0046.jpg"
     }
-  ],
-  "stateHash": "94177973f073"
+  ]
 }
