@@ -1,7 +1,7 @@
 {
   "version": 153,
   "releaseTag": "v1.0.153",
-  "updatedAt": "2026-12-11T15:13:32.325Z",
+  "updatedAt": "2026-12-11T15:14:22.039Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1017,7 +1017,28 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/zhpFqz3d/Screenshot-2026-11-21-21-22-01-415-com-miui-gallery-edit.jpg"
+    },
+    {
+      "id": "item_1797001999323",
+      "storeId": "store_1797001962933",
+      "name": "Salchicha",
+      "category": "SALCHIPAPAS",
+      "description": "",
+      "priceUsd": 4,
+      "ingredients": [
+        "Ensalada",
+        "salsa",
+        "pollo",
+        "carne",
+        "chorizo",
+        "papitas queso amarillo"
+      ],
+      "iconKey": "burger",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/4wWXrYwF/IMG-20261209-WA0046.jpg"
     }
-  ],
-  "stateHash": "227cbe797c66"
+  ]
 }
