@@ -1,7 +1,7 @@
 {
-  "version": 154,
-  "releaseTag": "v1.0.154",
-  "updatedAt": "2026-12-11T15:14:35.527Z",
+  "version": 155,
+  "releaseTag": "v1.0.155",
+  "updatedAt": "2026-12-11T15:14:54.556Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1021,7 +1021,7 @@
     {
       "id": "item_1797001999323",
       "storeId": "store_1797001962933",
-      "name": "Salchicha",
+      "name": "Salchicha Pequeña",
       "category": "SALCHIPAPAS",
       "description": "",
       "priceUsd": 4,
@@ -1041,5 +1041,5 @@
       "imageUrl": "https://i.ibb.co/4wWXrYwF/IMG-20261209-WA0046.jpg"
     }
   ],
-  "stateHash": "319d8c67d807"
+  "stateHash": "94177973f073"
 }
