@@ -1,7 +1,7 @@
 {
   "version": 164,
   "releaseTag": "v1.0.164",
-  "updatedAt": "2026-12-12T21:49:10.542Z",
+  "updatedAt": "2026-12-12T21:49:12.791Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -28,23 +28,23 @@
     "promoBannerImageUrl": "icons/promo-rider.jpg",
     "popularCategories": [
       {
-        "id": "cat_desayunos",
-        "order": 1,
-        "label": "Desayunos",
-        "iconKey": "desayuno",
-        "imageUrl": "",
-        "actionType": "filter_category",
-        "actionValue": "empanada, arepa, desayuno, cafe, pastel, cachapa, dulce, pan",
-        "enabled": true
-      },
-      {
         "id": "cat_comida",
-        "order": 2,
+        "order": 1,
         "label": "Comida Rápida",
         "iconKey": "burger",
         "imageUrl": "",
         "actionType": "filter_category",
         "actionValue": "burger, hamburg, perro, hotdog, pepito, shawarma, pizza, pollo, chicken, papas, fries, comida",
+        "enabled": true
+      },
+      {
+        "id": "cat_desayunos",
+        "order": 2,
+        "label": "Desayunos",
+        "iconKey": "desayuno",
+        "imageUrl": "",
+        "actionType": "filter_category",
+        "actionValue": "empanada, arepa, desayuno, cafe, pastel, cachapa, dulce, pan",
         "enabled": true
       },
       {
