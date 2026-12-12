@@ -1,7 +1,7 @@
 {
   "version": 166,
   "releaseTag": "v1.0.166",
-  "updatedAt": "2026-12-12T23:01:03.733Z",
+  "updatedAt": "2026-12-12T23:01:07.476Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -194,9 +194,7 @@
       "imageUrl": "https://i.ibb.co/JRYv771D/Old-logo-Cervecer-a-Polar-1945-Venezuela.png",
       "chargeDelivery": false,
       "isOpen": true,
-      "quickCategories": [
-        "cat_comida"
-      ]
+      "quickCategories": []
     },
     {
       "id": "store_1797001962933",
