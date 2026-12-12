@@ -1,7 +1,7 @@
 {
-  "version": 166,
-  "releaseTag": "v1.0.166",
-  "updatedAt": "2026-12-12T21:57:35.048Z",
+  "version": 167,
+  "releaseTag": "v1.0.167",
+  "updatedAt": "2026-12-12T23:01:35.230Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -99,7 +99,10 @@
       "iconKey": "burger",
       "isOpen": true,
       "webUrl": "",
-      "imageUrl": "https://cdn.jsdelivr.net/gh/servidorimagenes/Servidor@main/productos/local/pili-burguer-20261121-a7b3.webp"
+      "imageUrl": "https://cdn.jsdelivr.net/gh/servidorimagenes/Servidor@main/productos/local/pili-burguer-20261121-a7b3.webp",
+      "quickCategories": [
+        "cat_comida"
+      ]
     },
     {
       "id": "store_1794761464624",
@@ -111,7 +114,10 @@
       "iconKey": "burger",
       "isOpen": true,
       "webUrl": "",
-      "imageUrl": "https://cdn.jsdelivr.net/gh/servidorimagenes/Servidor@main/productos/local/perro-y-hamburguesa-la-negra-20261121-2837.webp"
+      "imageUrl": "https://cdn.jsdelivr.net/gh/servidorimagenes/Servidor@main/productos/local/perro-y-hamburguesa-la-negra-20261121-2837.webp",
+      "quickCategories": [
+        "cat_comida"
+      ]
     },
     {
       "id": "store_1794766144421",
@@ -123,7 +129,11 @@
       "iconKey": "empanada",
       "isOpen": true,
       "webUrl": "",
-      "imageUrl": "https://i.ibb.co/Kj4JWhfK/IMG-20261121-WA0107.jpg"
+      "imageUrl": "https://i.ibb.co/Kj4JWhfK/IMG-20261121-WA0107.jpg",
+      "quickCategories": [
+        "cat_comida",
+        "cat_desayunos"
+      ]
     },
     {
       "id": "store_1794766416133",
@@ -135,7 +145,11 @@
       "iconKey": "arepa",
       "isOpen": true,
       "webUrl": "",
-      "imageUrl": "https://i.ibb.co/Z6Pc8bjB/IMG-20261121-WA0071.jpg"
+      "imageUrl": "https://i.ibb.co/Z6Pc8bjB/IMG-20261121-WA0071.jpg",
+      "quickCategories": [
+        "cat_comida",
+        "cat_desayunos"
+      ]
     },
     {
       "id": "store_1794805519941",
@@ -147,7 +161,10 @@
       "iconKey": "dulces",
       "isOpen": true,
       "webUrl": "",
-      "imageUrl": "https://i.ibb.co/GvVRy8RY/IMG-20261122-WA0033.jpg"
+      "imageUrl": "https://i.ibb.co/GvVRy8RY/IMG-20261122-WA0033.jpg",
+      "quickCategories": [
+        "cat_desayunos"
+      ]
     },
     {
       "id": "store_1795063309888",
@@ -160,7 +177,10 @@
       "isOpen": true,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/4ZRLFqGd/caja-de-la-entrega-de-la-motocicleta-86078522.jpg",
-      "chargeDelivery": false
+      "chargeDelivery": false,
+      "quickCategories": [
+        "cat_envios"
+      ]
     },
     {
       "id": "store_1796782238089",
@@ -173,7 +193,8 @@
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/JRYv771D/Old-logo-Cervecer-a-Polar-1945-Venezuela.png",
       "chargeDelivery": false,
-      "isOpen": true
+      "isOpen": true,
+      "quickCategories": []
     },
     {
       "id": "store_1797001962933",
@@ -186,7 +207,10 @@
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/4wWXrYwF/IMG-20261209-WA0046.jpg",
       "chargeDelivery": true,
-      "isOpen": true
+      "isOpen": true,
+      "quickCategories": [
+        "cat_comida"
+      ]
     }
   ],
   "menuItems": [
@@ -1134,5 +1158,5 @@
       "imageUrl": "https://i.ibb.co/zhpFqz3d/Screenshot-2026-11-21-21-22-01-415-com-miui-gallery-edit.jpg"
     }
   ],
-  "stateHash": "cc05998fc421"
+  "stateHash": "532378e819cd"
 }
