@@ -1,7 +1,7 @@
 {
-  "version": 164,
-  "releaseTag": "v1.0.164",
-  "updatedAt": "2026-12-12T21:48:39.674Z",
+  "version": 165,
+  "releaseTag": "v1.0.165",
+  "updatedAt": "2026-12-12T21:49:38.317Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -26,7 +26,58 @@
     "promoBannerTitle": "Pide directo por WhatsApp",
     "promoBannerSubtitle": "Pago Móvil, Divisas y Efectivo",
     "promoBannerImageUrl": "icons/promo-rider.jpg",
-    "popularCategories": null,
+    "popularCategories": [
+      {
+        "id": "cat_comida",
+        "order": 1,
+        "label": "Comida Rápida",
+        "iconKey": "burger",
+        "imageUrl": "",
+        "actionType": "filter_category",
+        "actionValue": "burger, hamburg, perro, hotdog, pepito, shawarma, pizza, pollo, chicken, papas, fries, comida",
+        "enabled": true
+      },
+      {
+        "id": "cat_desayunos",
+        "order": 2,
+        "label": "Desayunos",
+        "iconKey": "desayuno",
+        "imageUrl": "",
+        "actionType": "filter_category",
+        "actionValue": "empanada, arepa, desayuno, cafe, pastel, cachapa, dulce, pan",
+        "enabled": true
+      },
+      {
+        "id": "cat_viveres",
+        "order": 3,
+        "label": "Víveres",
+        "iconKey": "viveres",
+        "imageUrl": "",
+        "actionType": "filter_category",
+        "actionValue": "vivere, bodega, mercado, producto, tienda, dulce, refresco, bebida",
+        "enabled": true
+      },
+      {
+        "id": "cat_farmacia",
+        "order": 4,
+        "label": "Farmacia",
+        "iconKey": "farmacia",
+        "imageUrl": "",
+        "actionType": "filter_category",
+        "actionValue": "medicina, farmacia, salud, drogueria, medic",
+        "enabled": true
+      },
+      {
+        "id": "cat_envios",
+        "order": 5,
+        "label": "Mandados / Envíos",
+        "iconKey": "moto",
+        "imageUrl": "",
+        "actionType": "filter_category",
+        "actionValue": "moto, envio, mandado, delivery",
+        "enabled": true
+      }
+    ],
     "pagoMovilBank": "Banco de Venezuelo de crédito (0104)",
     "pagoMovilDoc": "V-26490000",
     "pagoMovilPhone": "0424-5224500",
@@ -1083,5 +1134,5 @@
       "imageUrl": "https://i.ibb.co/zhpFqz3d/Screenshot-2026-11-21-21-22-01-415-com-miui-gallery-edit.jpg"
     }
   ],
-  "stateHash": "4d21747e07bb"
+  "stateHash": "7b784a106185"
 }
