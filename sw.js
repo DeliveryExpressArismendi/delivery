@@ -1,4 +1,4 @@
-const CACHE_NAME = 'arismendi-express-v1.0.162';
+const CACHE_NAME = 'arismendi-express-v1.0.4';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -6,7 +6,8 @@ const ASSETS_TO_CACHE = [
   './icons/logo.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './icons/promo-rider.jpg'
 ];
 
 self.addEventListener('install', (event) => {
