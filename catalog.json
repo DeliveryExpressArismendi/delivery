@@ -1,7 +1,7 @@
 {
-  "version": 165,
-  "releaseTag": "v1.0.165",
-  "updatedAt": "2026-12-12T21:49:38.317Z",
+  "version": 166,
+  "releaseTag": "v1.0.166",
+  "updatedAt": "2026-12-12T21:57:35.048Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -25,7 +25,7 @@
     "promoBannerTag": "¡NUEVO!",
     "promoBannerTitle": "Pide directo por WhatsApp",
     "promoBannerSubtitle": "Pago Móvil, Divisas y Efectivo",
-    "promoBannerImageUrl": "icons/promo-rider.jpg",
+    "promoBannerImageUrl": "https://i.ibb.co/JFznwtHq/Screenshot-2026-12-12-17-56-03-856-com-miui-gallery-edit.jpg",
     "popularCategories": [
       {
         "id": "cat_comida",
@@ -1134,5 +1134,5 @@
       "imageUrl": "https://i.ibb.co/zhpFqz3d/Screenshot-2026-11-21-21-22-01-415-com-miui-gallery-edit.jpg"
     }
   ],
-  "stateHash": "7b784a106185"
+  "stateHash": "cc05998fc421"
 }
