@@ -1,4 +1,4 @@
-const CACHE_NAME = 'arismendi-express-v1.0.160';
+const CACHE_NAME = 'arismendi-express-v1.0.3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -39,6 +39,22 @@ self.addEventListener('fetch', (event) => {
     reqUrl.hostname === 'raw.githubusercontent.com'
   ) {
     event.respondWith(fetch(event.request, { cache: 'no-store' }));
+    return;
+  }
+
+  // Para la página principal (GitHub Pages): network-first para obtener siempre la última versión al abrir el link
+  if (event.request.mode === 'navigate' || reqUrl.pathname.endsWith('/index.html') || reqUrl.pathname.endsWith('/')) {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(event.request).then((c) => c || caches.match('./index.html')))
+    );
     return;
   }
 

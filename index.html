@@ -16,6 +16,19 @@
   <meta name="apple-mobile-web-app-title" content="Arismendi" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <script>
+    window.__arismendiInstallPrompt = null;
+    window.__arismendiAppInstalled = false;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__arismendiInstallPrompt = e;
+    });
+    window.addEventListener('appinstalled', function () {
+      window.__arismendiInstallPrompt = null;
+      window.__arismendiAppInstalled = true;
+      try { localStorage.setItem('arismendi_pwa_installed', '1'); } catch (_) {}
+    });
+  </script>
 
   <style>
     :root {
@@ -197,6 +210,64 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .install-modal-hero {
+      background: var(--gradient-red);
+      color: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .install-ready-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #E8F5E9;
+      color: #1B5E20;
+      border: 1px solid #81C784;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin: 0 auto;
+    }
+
+    .install-step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--surface-variant);
+      border: 1px solid var(--outline);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .install-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .install-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--crimson-primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
     }
 
     .section-head { padding: 18px 16px 8px; }
@@ -2125,6 +2196,12 @@
           <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"/>
             <path d="M20.5 20.5L16.6 16.6"/>
+          </svg>`,
+        install: (size = 20) => `
+          <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"/>
+            <path d="M7 10l5 5 5-5"/>
+            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
           </svg>`
       };
 
@@ -2175,7 +2252,7 @@
           paymentMethod: 'PAGO_MOVIL',
           cashBillNote: ''
         },
-        deferredInstallPrompt: null,
+        deferredInstallPrompt: window.__arismendiInstallPrompt || null,
         hasEditedDelivery: false,
         lastRouteKey: '',
         isSyncingGitHub: false,
@@ -2979,40 +3056,101 @@
         return { invoiceCode, text: lines.join('\n') };
       }
 
+      function isNativeApkWebView() {
+        return Boolean(window.AndroidWhatsApp && typeof window.AndroidWhatsApp.sendInvoiceText === 'function');
+      }
+
       function isIosSafari() {
         const ua = window.navigator.userAgent || '';
         const isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-        const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
-        return isIos && !isStandalone;
+        return isIos && !isStandalonePwa();
+      }
+
+      function isAndroidDevice() {
+        return /Android/i.test(window.navigator.userAgent || '');
+      }
+
+      function isMobileDevice() {
+        return isAndroidDevice() || isIosSafari() || /Mobile/i.test(window.navigator.userAgent || '');
       }
 
       function isStandalonePwa() {
-        return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+        return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+          || window.navigator.standalone === true
+          || (document.referrer || '').startsWith('android-app://');
+      }
+
+      function isWebPwaInstallSupported() {
+        return (location.protocol === 'http:' || location.protocol === 'https:') && !isStandalonePwa() && !isNativeApkWebView();
+      }
+
+      function detectInAppBrowser() {
+        const ua = window.navigator.userAgent || '';
+        if (/WhatsApp/i.test(ua)) return 'WhatsApp';
+        if (/Instagram/i.test(ua)) return 'Instagram';
+        if (/FBAN|FBAV|FB_IAB|Messenger/i.test(ua)) return 'Facebook / Messenger';
+        if (/BytedanceWebview|TikTok|musical_ly/i.test(ua)) return 'TikTok';
+        if (/Telegram/i.test(ua)) return 'Telegram';
+        if (/Snapchat/i.test(ua)) return 'Snapchat';
+        if (/Line\//i.test(ua)) return 'Line';
+        return '';
+      }
+
+      function getChromeIntentUrl() {
+        try {
+          const cleanHostPath = `${window.location.host}${window.location.pathname}${window.location.search}${window.location.hash || ''}`;
+          return `intent://${cleanHostPath}#Intent;scheme=https;package=com.android.chrome;end`;
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function getActiveInstallPrompt() {
+        return state.deferredInstallPrompt || window.__arismendiInstallPrompt || null;
       }
 
       function renderInstallBanner() {
-        if (isStandalonePwa()) return '';
-        if (state.deferredInstallPrompt) {
+        if (!isWebPwaInstallSupported()) return '';
+        const promptEvt = getActiveInstallPrompt();
+        const inApp = detectInAppBrowser();
+        if (promptEvt) {
           return `
             <div class="install-banner">
               <div class="install-banner-text">
-                <strong>Instala Delivery Express Arismendi</strong>
-                Úsala como app en tu Android sin ocupar memoria.
+                <strong>📲 Instala Delivery Express Arismendi</strong>
+                1 toque para agregar la app directo a tu teléfono.
               </div>
               <button class="btn-install" id="btn-pwa-install">Instalar App</button>
+            </div>`;
+        }
+        if (inApp) {
+          return `
+            <div class="install-banner">
+              <div class="install-banner-text">
+                <strong>📲 Instala la App en tu teléfono</strong>
+                Estás en ${escapeHtml(inApp)}. Abre en ${isIosSafari() ? 'Safari' : 'Chrome'} para instalar directo.
+              </div>
+              <button class="btn-install" id="btn-open-install-modal">Instalar App</button>
             </div>`;
         }
         if (isIosSafari()) {
           return `
             <div class="install-banner">
               <div class="install-banner-text">
-                <strong>Instalar en iPhone</strong>
+                <strong>📲 Instalar en iPhone / iPad</strong>
                 Toca <b>Compartir</b> y elige <b>"Añadir a pantalla de inicio"</b>.
               </div>
-              <button class="btn-install" id="btn-ios-guide">Ver pasos</button>
+              <button class="btn-install" id="btn-ios-guide">Instalar App</button>
             </div>`;
         }
-        return '';
+        return `
+          <div class="install-banner">
+            <div class="install-banner-text">
+              <strong>📲 Instala Delivery Express Arismendi</strong>
+              Úsala directo desde la pantalla de inicio de tu teléfono.
+            </div>
+            <button class="btn-install" id="btn-open-install-modal">Instalar App</button>
+          </div>`;
       }
 
       function render() {
@@ -3175,6 +3313,7 @@
                 </div>
               </div>
               <div class="header-actions">
+                ${isWebPwaInstallSupported() ? `<button class="icon-btn" id="btn-header-install" aria-label="Instalar App en el teléfono" title="Instalar App en tu teléfono">${SVG_ICONS.install(20)}</button>` : ''}
                 ${count > 0 ? `<button class="icon-btn" id="btn-header-checkout" aria-label="Ver factura">${SVG_ICONS.receipt(20)}</button>` : ''}
                 <button class="icon-btn" id="btn-open-admin" aria-label="Ajustes de administrador">${SVG_ICONS.gear(20)}</button>
               </div>
@@ -3780,6 +3919,166 @@
       function closeModal() {
         document.body.style.overflow = '';
         document.getElementById('modal-root').innerHTML = '';
+      }
+
+      let isDirectInstallModalOpen = false;
+
+      function markInstallPromptedThisSession() {
+        try {
+          if (window.sessionStorage) sessionStorage.setItem('arismendi_install_prompted_v1', '1');
+        } catch (_) {}
+      }
+
+      function wasInstallPromptedThisSession() {
+        try {
+          return Boolean(window.sessionStorage && sessionStorage.getItem('arismendi_install_prompted_v1') === '1');
+        } catch (_) {
+          return false;
+        }
+      }
+
+      async function executeNativeInstallPrompt() {
+        const promptEvt = getActiveInstallPrompt();
+        if (!promptEvt) return false;
+        try {
+          await promptEvt.prompt();
+          const choice = await promptEvt.userChoice;
+          state.deferredInstallPrompt = null;
+          window.__arismendiInstallPrompt = null;
+          if (choice && choice.outcome === 'accepted') {
+            isDirectInstallModalOpen = false;
+            closeModal();
+            try { localStorage.setItem('arismendi_pwa_installed', '1'); } catch (_) {}
+            showToast('📲 ¡Instalando Delivery Express Arismendi en tu teléfono!');
+            render();
+          } else {
+            render();
+          }
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function openDirectInstallModal(autoTriggered = false) {
+        if (!isWebPwaInstallSupported()) return;
+        markInstallPromptedThisSession();
+        const promptEvt = getActiveInstallPrompt();
+        const inApp = detectInAppBrowser();
+        const isIos = isIosSafari();
+        const isAndroid = isAndroidDevice();
+        const chromeIntent = isAndroid ? getChromeIntentUrl() : '';
+
+        let statusHtml = '';
+        let stepsHtml = '';
+        let actionBtnHtml = '';
+
+        if (promptEvt) {
+          statusHtml = `<div class="install-ready-pill" id="m-install-status">✅ Lista para instalar directo en tu teléfono</div>`;
+          actionBtnHtml = `<button class="btn-primary" id="m-install-primary-btn" style="min-height:50px;font-size:15.5px">📲 Instalar App Ahora</button>`;
+        } else if (inApp) {
+          statusHtml = `<div style="font-size:13px;color:var(--text-muted);text-align:center">Abriste el link dentro de <b>${escapeHtml(inApp)}</b>. Para instalar la app en tu inicio, ábrelo en ${isIos ? '<b>Safari</b>' : '<b>Chrome</b>'}.</div>`;
+          if (isAndroid && chromeIntent) {
+            actionBtnHtml = `<a class="btn-primary" id="m-install-chrome-btn" href="${escapeHtml(chromeIntent)}" style="min-height:50px;font-size:15px;text-decoration:none">🌐 Abrir en Chrome e Instalar</a>`;
+          }
+          stepsHtml = `
+            <div class="install-step-list">
+              <div class="install-step-item"><span class="install-step-num">1</span><span>Toca el botón de arriba o el menú <b>⋮ / ⋯</b> y elige <b>"Abrir en ${isIos ? 'Safari' : 'Chrome / Navegador'}"</b>.</span></div>
+              <div class="install-step-item"><span class="install-step-num">2</span><span>Al abrirse allí, pulsa <b>"Instalar App"</b> para tener el ícono directo en tu teléfono.</span></div>
+            </div>`;
+        } else if (isIos) {
+          statusHtml = `<div class="install-ready-pill" id="m-install-status">📱 Instalación directa en iPhone / iPad</div>`;
+          stepsHtml = `
+            <div class="install-step-list">
+              <div class="install-step-item"><span class="install-step-num">1</span><span>Toca el botón <b>Compartir</b> (cuadro con flecha arriba) en Safari.</span></div>
+              <div class="install-step-item"><span class="install-step-num">2</span><span>Desliza y selecciona <b>"Añadir a pantalla de inicio"</b>.</span></div>
+              <div class="install-step-item"><span class="install-step-num">3</span><span>Pulsa <b>Añadir</b> arriba a la derecha y ¡listo!</span></div>
+            </div>`;
+        } else {
+          statusHtml = `<div class="install-ready-pill" id="m-install-status">📱 Agrega la app directo a tu inicio</div>`;
+          stepsHtml = `
+            <div class="install-step-list" id="m-install-steps">
+              <div class="install-step-item"><span class="install-step-num">1</span><span>Toca los <b>3 puntos (⋮)</b> arriba a la derecha de tu navegador.</span></div>
+              <div class="install-step-item"><span class="install-step-num">2</span><span>Selecciona <b>"Instalar aplicación"</b> o <b>"Añadir a pantalla de inicio"</b>.</span></div>
+            </div>`;
+          actionBtnHtml = `<button class="btn-primary" id="m-install-primary-btn" style="min-height:48px;display:none">📲 Instalar App Ahora</button>`;
+        }
+
+        isDirectInstallModalOpen = true;
+        openModal(`
+          <div class="install-modal-hero">
+            <img src="icons/logo.png" alt="Logo Delivery Express Arismendi" style="width:66px;height:66px;border-radius:18px;border:2px solid rgba(255,255,255,0.88);margin-bottom:8px;box-shadow:0 6px 16px rgba(0,0,0,0.24)" />
+            <div style="font-size:11.5px;font-weight:800;letter-spacing:0.6px;opacity:0.92">APP OFICIAL • INSTALACIÓN DIRECTA</div>
+            <h3 style="margin:4px 0 4px;font-size:20px;font-weight:900">Delivery Express Arismendi</h3>
+            <div style="font-size:12.5px;opacity:0.94">Instálala en tu teléfono para pedir más rápido con precios actualizados al instante.</div>
+          </div>
+          ${statusHtml}
+          ${actionBtnHtml}
+          ${stepsHtml}
+          <div class="card-btn-row">
+            <button class="btn-outline" id="m-install-copy-link">📋 Copiar Link</button>
+            <button class="btn-outline" id="m-install-later">${autoTriggered ? 'Seguir en la web' : 'Cerrar'}</button>
+          </div>`,
+          (close) => {
+            const closeInstallModal = () => {
+              isDirectInstallModalOpen = false;
+              close();
+            };
+            const primaryBtn = document.getElementById('m-install-primary-btn');
+            if (primaryBtn) {
+              primaryBtn.onclick = async () => {
+                const ok = await executeNativeInstallPrompt();
+                if (!ok) showToast('Usa el menú de tu navegador → Instalar aplicación');
+              };
+            }
+            const copyBtn = document.getElementById('m-install-copy-link');
+            if (copyBtn) {
+              copyBtn.onclick = async () => {
+                const shareUrl = window.location.href;
+                try {
+                  if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(shareUrl);
+                    showToast('🔗 Link copiado para abrir en Chrome / Safari');
+                    return;
+                  }
+                } catch (_) {}
+                window.prompt('Copia este link y ábrelo en Chrome o Safari:', shareUrl);
+              };
+            }
+            const laterBtn = document.getElementById('m-install-later');
+            if (laterBtn) laterBtn.onclick = closeInstallModal;
+            const backdrop = document.getElementById('modal-backdrop');
+            if (backdrop) {
+              backdrop.addEventListener('click', (e) => {
+                if (e.target.id === 'modal-backdrop') closeInstallModal();
+              });
+            }
+          }
+        );
+      }
+
+      async function triggerDirectInstall() {
+        if (!isWebPwaInstallSupported()) return;
+        const ok = await executeNativeInstallPrompt();
+        if (!ok) openDirectInstallModal(false);
+      }
+
+      function maybeAutoShowInstallPrompt() {
+        if (!isWebPwaInstallSupported()) return;
+        if (wasInstallPromptedThisSession()) return;
+        if (document.querySelector('#modal-root .modal-backdrop') || document.querySelector('#gate-root .modal-backdrop')) return;
+        const hasNativePrompt = Boolean(getActiveInstallPrompt());
+        const alreadyInstalledHint = (() => {
+          try { return localStorage.getItem('arismendi_pwa_installed') === '1'; } catch (_) { return false; }
+        })();
+        if (alreadyInstalledHint && !hasNativePrompt) return;
+        if (isMobileDevice() || hasNativePrompt) {
+          setTimeout(() => {
+            if (!document.querySelector('#modal-root .modal-backdrop') && !document.querySelector('#gate-root .modal-backdrop')) {
+              openDirectInstallModal(true);
+            }
+          }, 180);
+        }
       }
 
       const LOYALTY_REWARD_MESSAGE = '🎉 ¡Gracias por confiar en nosotros!\n\nTu fidelidad nos impulsa a seguir mejorando cada día. Queremos celebrarlo contigo: ¡tu delivery número 7 es totalmente gratis! 🛵💨 Disfruta de tu próxima entrega por nuestra cuenta. Que quieres pedir?';
@@ -4465,15 +4764,20 @@
 
       function bindEvents() {
         const btnPwaInstall = document.getElementById('btn-pwa-install');
-        if (btnPwaInstall && state.deferredInstallPrompt) {
-          btnPwaInstall.onclick = async () => { state.deferredInstallPrompt.prompt(); await state.deferredInstallPrompt.userChoice; state.deferredInstallPrompt = null; render(); };
+        if (btnPwaInstall) {
+          btnPwaInstall.onclick = triggerDirectInstall;
+        }
+        const btnOpenInstallModal = document.getElementById('btn-open-install-modal');
+        if (btnOpenInstallModal) {
+          btnOpenInstallModal.onclick = triggerDirectInstall;
+        }
+        const btnHeaderInstall = document.getElementById('btn-header-install');
+        if (btnHeaderInstall) {
+          btnHeaderInstall.onclick = triggerDirectInstall;
         }
         const btnIosGuide = document.getElementById('btn-ios-guide');
         if (btnIosGuide) {
-          btnIosGuide.onclick = () => openModal(
-            `<h3 style="margin:0">Instalar en iPhone (Safari)</h3><p style="margin:0;font-size:13.5px;color:var(--text-muted)">1. Toca <b>Compartir</b>.<br/><br/>2. Toca <b>"Añadir a pantalla de inicio"</b>.<br/><br/>3. Pulsa <b>Añadir</b>.</p><button class="btn-primary" id="m-close-ios">Entendido</button>`,
-            (close) => { document.getElementById('m-close-ios').onclick = close; }
-          );
+          btnIosGuide.onclick = () => openDirectInstallModal(false);
         }
 
         const goView = (nextView) => {
@@ -5251,6 +5555,8 @@
         if (pendingLoyaltyAfterSplash) {
           pendingLoyaltyAfterSplash = false;
           setTimeout(() => openLoyaltyRewardModal(), 260);
+        } else {
+          maybeAutoShowInstallPrompt();
         }
       }
 
@@ -5285,8 +5591,35 @@
       }
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
+        window.__arismendiInstallPrompt = e;
         state.deferredInstallPrompt = e;
+        if (isDirectInstallModalOpen) {
+          const primaryBtn = document.getElementById('m-install-primary-btn');
+          const statusEl = document.getElementById('m-install-status');
+          const stepsEl = document.getElementById('m-install-steps');
+          if (primaryBtn) {
+            primaryBtn.style.display = 'inline-flex';
+            primaryBtn.textContent = '📲 Instalar App Ahora';
+            primaryBtn.onclick = async () => {
+              const ok = await executeNativeInstallPrompt();
+              if (!ok) showToast('Usa el menú de tu navegador → Instalar aplicación');
+            };
+          }
+          if (statusEl) statusEl.textContent = '✅ Lista para instalar directo en tu teléfono';
+          if (stepsEl) stepsEl.style.display = 'none';
+        }
         if (state.view === 'home') render();
+      });
+      window.addEventListener('appinstalled', () => {
+        window.__arismendiInstallPrompt = null;
+        state.deferredInstallPrompt = null;
+        if (isDirectInstallModalOpen) {
+          isDirectInstallModalOpen = false;
+          closeModal();
+        }
+        try { localStorage.setItem('arismendi_pwa_installed', '1'); } catch (_) {}
+        showToast('✅ ¡App instalada en tu teléfono!');
+        render();
       });
 
       ArismendiDB.loadAllState().then(async (loaded) => {
