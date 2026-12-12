@@ -1,12 +1,32 @@
 {
   "version": 163,
   "releaseTag": "v1.0.163",
-  "updatedAt": "2026-12-12T21:46:16.490Z",
+  "updatedAt": "2026-12-12T21:48:26.326Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
     "whatsappPhone": "04245224500",
     "deliveryFeeUsd": 1,
+    "deliveryScheduleEnabled": true,
+    "deliverySchedules": [
+      {
+        "id": "sched_1",
+        "startTime": "09:00",
+        "endTime": "22:30",
+        "priceUsd": 1
+      },
+      {
+        "id": "sched_2",
+        "startTime": "22:30",
+        "endTime": "02:00",
+        "priceUsd": 2
+      }
+    ],
+    "promoBannerTag": "¡NUEVO!",
+    "promoBannerTitle": "Pide directo por WhatsApp",
+    "promoBannerSubtitle": "Pago Móvil, Divisas y Efectivo",
+    "promoBannerImageUrl": "icons/promo-rider.jpg",
+    "popularCategories": null,
     "pagoMovilBank": "Banco de Venezuelo de crédito (0104)",
     "pagoMovilDoc": "V-26490000",
     "pagoMovilPhone": "0424-5224500",
@@ -1062,6 +1082,5 @@
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/zhpFqz3d/Screenshot-2026-11-21-21-22-01-415-com-miui-gallery-edit.jpg"
     }
-  ],
-  "stateHash": "f1059b8e0636"
+  ]
 }
