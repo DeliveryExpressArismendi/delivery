@@ -1,7 +1,7 @@
 {
-  "version": 175,
-  "releaseTag": "v1.0.175",
-  "updatedAt": "2026-12-13T12:41:30.090Z",
+  "version": 176,
+  "releaseTag": "v1.0.176",
+  "updatedAt": "2026-12-13T12:41:48.194Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1180,5 +1180,6 @@
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/Lhky8sR7/D-NQ-NP-803994-MLV77710409599-072024-O.webp"
     }
-  ]
+  ],
+  "stateHash": "de660b50b388"
 }

@@ -1,7 +1,7 @@
 {
-  "version": 175,
-  "releaseTag": "v1.0.175",
-  "updatedAt": "2026-12-13T12:35:43.651Z",
+  "version": 176,
+  "releaseTag": "v1.0.176",
+  "updatedAt": "2026-12-13T12:41:48.194Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1164,7 +1164,22 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/zhpFqz3d/Screenshot-2026-11-21-21-22-01-415-com-miui-gallery-edit.jpg"
+    },
+    {
+      "id": "item_1797165628473",
+      "storeId": "store_1797165216103",
+      "name": "Buchanans",
+      "category": "General",
+      "description": "",
+      "priceUsd": 50,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/Lhky8sR7/D-NQ-NP-803994-MLV77710409599-072024-O.webp"
     }
   ],
-  "stateHash": "977d67f2a440"
+  "stateHash": "de660b50b388"
 }
