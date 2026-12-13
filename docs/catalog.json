@@ -1,7 +1,7 @@
 {
-  "version": 205,
-  "releaseTag": "v1.0.205",
-  "updatedAt": "2026-12-13T13:53:58.627Z",
+  "version": 206,
+  "releaseTag": "v1.0.206",
+  "updatedAt": "2026-12-13T13:54:13.158Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1585,5 +1585,6 @@
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/hRPBhMsT/0022187-whisky-old-parr-12-anos-075l-450.jpg"
     }
-  ]
+  ],
+  "stateHash": "d6250e039ea2"
 }

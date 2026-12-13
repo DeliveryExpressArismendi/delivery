@@ -1,4 +1,4 @@
-const CACHE_NAME = 'arismendi-express-v1.0.205';
+const CACHE_NAME = 'arismendi-express-v1.0.206';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

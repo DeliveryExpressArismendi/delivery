@@ -1,7 +1,7 @@
 {
-  "version": 205,
-  "releaseTag": "v1.0.205",
-  "updatedAt": "2026-12-13T13:50:18.948Z",
+  "version": 206,
+  "releaseTag": "v1.0.206",
+  "updatedAt": "2026-12-13T13:54:13.158Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1569,7 +1569,22 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/TBTq2Kvt/D-NQ-NP-964201-MLA118331907434-102026-O.webp"
+    },
+    {
+      "id": "item_1797170027463",
+      "storeId": "store_1797165216103",
+      "name": "Old Parr",
+      "category": "General",
+      "description": "",
+      "priceUsd": 50,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/hRPBhMsT/0022187-whisky-old-parr-12-anos-075l-450.jpg"
     }
   ],
-  "stateHash": "b09cf585d2df"
+  "stateHash": "d6250e039ea2"
 }
