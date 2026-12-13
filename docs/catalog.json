@@ -1,7 +1,7 @@
 {
   "version": 192,
   "releaseTag": "v1.0.192",
-  "updatedAt": "2026-12-13T13:11:45.861Z",
+  "updatedAt": "2026-12-13T13:12:26.861Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1389,7 +1389,21 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/gF96tr8J/IMG-353b11c3-5165-4857-b259-6d4dd1a8f798.jpg"
+    },
+    {
+      "id": "item_1797167517462",
+      "storeId": "store_1797165216103",
+      "name": "Managers 1 litro",
+      "category": "General",
+      "description": "",
+      "priceUsd": 11,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/gF96tr8J/IMG-353b11c3-5165-4857-b259-6d4dd1a8f798.jpg"
     }
-  ],
-  "stateHash": "e06b3adbe28c"
+  ]
 }
