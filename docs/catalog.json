@@ -1,7 +1,7 @@
 {
   "version": 200,
   "releaseTag": "v1.0.200",
-  "updatedAt": "2026-12-13T13:36:14.101Z",
+  "updatedAt": "2026-12-13T13:41:33.682Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1494,7 +1494,21 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/mWHk9fd/A000000217-fbebad09-593d-453f-86b8-ebddfd8cbef9-400x.jpg"
+    },
+    {
+      "id": "item_1797169229126",
+      "storeId": "store_1797165216103",
+      "name": "Old Label",
+      "category": "General",
+      "description": "",
+      "priceUsd": 9,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/8gTJ2frs/2-Imagenes-de-Productos-40.png"
     }
-  ],
-  "stateHash": "98621e85949a"
+  ]
 }
