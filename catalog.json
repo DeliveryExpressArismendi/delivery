@@ -1,7 +1,7 @@
 {
-  "version": 185,
-  "releaseTag": "v1.0.185",
-  "updatedAt": "2026-12-13T13:02:29.645Z",
+  "version": 186,
+  "releaseTag": "v1.0.186",
+  "updatedAt": "2026-12-13T13:03:31.803Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1314,7 +1314,22 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/4wSPxgzv/Mesa-de-trabajo-1-copia.jpg"
+    },
+    {
+      "id": "item_1797166946138",
+      "storeId": "store_1797165216103",
+      "name": "Los Panas",
+      "category": "General",
+      "description": "",
+      "priceUsd": 4,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/GyC5Rr5/images-6.jpg"
     }
   ],
-  "stateHash": "1f931cbf8c57"
+  "stateHash": "b7ed8f49d431"
 }
