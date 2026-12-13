@@ -153,17 +153,17 @@
     }
 
     .header-text-btn {
-      min-height: 40px;
-      padding: 0 11px;
+      min-height: 36px;
+      padding: 5px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.34);
-      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.38);
+      background: rgba(255,255,255,0.2);
       color: #fff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      font-size: 12px;
+      gap: 6px;
+      font-size: 12.5px;
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
@@ -185,12 +185,12 @@
     }
 
     @media (max-width: 390px) {
-      .brand-moto-badge { width: 42px; height: 42px; border-radius: 12px; }
-      .brand-title-sub { font-size: 11.5px; }
-      .brand-title-main { font-size: 19px; }
-      .header-actions { gap: 4px; }
-      .icon-btn { width: 38px; height: 38px; }
-      .header-text-btn { min-height: 38px; padding: 0 9px; font-size: 11.5px; gap: 4px; }
+      .brand-moto-badge { width: 44px; height: 44px; border-radius: 13px; }
+      .brand-title-sub { font-size: 12px; }
+      .brand-title-main { font-size: 20px; }
+      .header-actions { gap: 5px; }
+      .icon-btn { width: 40px; height: 40px; }
+      .header-text-btn { min-height: 34px; padding: 4px 10px; font-size: 12px; gap: 5px; }
     }
 
     .hero-pills-row {
@@ -4405,18 +4405,17 @@
                 </div>
               </div>
               <div class="header-actions">
-                ${isWebPwaInstallSupported() ? `<button class="icon-btn" id="btn-header-install" aria-label="Instalar App en el teléfono" title="Instalar App en tu teléfono">${SVG_ICONS.install(18)}</button>` : ''}
-                <button type="button" class="header-text-btn" id="btn-header-checkout" aria-label="Mis Pedidos y registro de peticiones">
-                  ${SVG_ICONS.receipt(15)}
-                  <span>Mis Pedidos</span>
-                  ${(count > 0 || state.orders.length > 0) ? `<span class="header-btn-badge">${count > 0 ? count : state.orders.length}</span>` : ''}
-                </button>
+                ${isWebPwaInstallSupported() ? `<button class="icon-btn" id="btn-header-install" aria-label="Instalar App en el teléfono" title="Instalar App en tu teléfono">${SVG_ICONS.install(19)}</button>` : ''}
                 <button class="icon-btn" id="btn-open-admin" aria-label="Ajustes de administrador">${SVG_ICONS.gear(20)}</button>
               </div>
             </div>
             <div class="hero-pills-row">
               <button class="rate-pill" id="btn-quick-rate">💱 Tasa: ${formatRate(rate)}${state.isAdminUnlocked ? ' ✎' : ''}</button>
-              <span class="wa-badge-pill">WhatsApp: ${escapeHtml(state.config.whatsappPhone)}</span>
+              <button type="button" class="header-text-btn" id="btn-header-checkout" aria-label="Mis Pedidos y registro de peticiones">
+                ${SVG_ICONS.receipt(15)}
+                <span>Mis Pedidos</span>
+                ${(count > 0 || state.orders.length > 0) ? `<span class="header-btn-badge">${count > 0 ? count : state.orders.length}</span>` : ''}
+              </button>
               <button class="wa-badge-pill" id="btn-live-sync" style="cursor:pointer;border:1px solid rgba(255,255,255,0.28)" title="Sincronizar cambios desde GitHub">🟢 ${escapeHtml(GitHubSync.getCreds().lastRemoteReleaseTag || 'En vivo')} ↻</button>
             </div>
           </header>
