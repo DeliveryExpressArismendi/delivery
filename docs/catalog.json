@@ -1,7 +1,7 @@
 {
   "version": 194,
   "releaseTag": "v1.0.194",
-  "updatedAt": "2026-12-13T13:17:19.696Z",
+  "updatedAt": "2026-12-13T13:26:11.850Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1419,7 +1419,21 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/5hSPmXy1/IMG-abf8b902-276e-49fa-944b-45137b32d136.jpg"
+    },
+    {
+      "id": "item_1797168286880",
+      "storeId": "store_1797165216103",
+      "name": "Superior",
+      "category": "General",
+      "description": "",
+      "priceUsd": 7,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/B2HYGk1Q/IMG-74770ee0-f6bd-4754-8c07-a2d1d07d38f4.jpg"
     }
-  ],
-  "stateHash": "727d2180c905"
+  ]
 }
