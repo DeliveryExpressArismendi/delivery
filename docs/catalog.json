@@ -1,7 +1,7 @@
 {
   "version": 206,
   "releaseTag": "v1.0.206",
-  "updatedAt": "2026-12-13T13:54:13.158Z",
+  "updatedAt": "2026-12-13T13:56:05.712Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1584,7 +1584,21 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/hRPBhMsT/0022187-whisky-old-parr-12-anos-075l-450.jpg"
+    },
+    {
+      "id": "item_1797170136051",
+      "storeId": "store_1797165216103",
+      "name": "Anís eléctrico",
+      "category": "General",
+      "description": "",
+      "priceUsd": 11,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/4Z8TcsZW/images-12.jpg"
     }
-  ],
-  "stateHash": "d6250e039ea2"
+  ]
 }
