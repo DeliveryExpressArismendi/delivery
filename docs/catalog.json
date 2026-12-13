@@ -1,7 +1,7 @@
 {
-  "version": 176,
-  "releaseTag": "v1.0.176",
-  "updatedAt": "2026-12-13T12:42:30.795Z",
+  "version": 177,
+  "releaseTag": "v1.0.177",
+  "updatedAt": "2026-12-13T12:42:43.621Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1195,5 +1195,6 @@
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/v4vc0vnH/ST1796-botella-canister.jpg"
     }
-  ]
+  ],
+  "stateHash": "1710946ecdb3"
 }
