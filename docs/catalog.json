@@ -1,7 +1,7 @@
 {
   "version": 195,
   "releaseTag": "v1.0.195",
-  "updatedAt": "2026-12-13T13:26:25.043Z",
+  "updatedAt": "2026-12-13T13:27:30.187Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1434,7 +1434,21 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/B2HYGk1Q/IMG-74770ee0-f6bd-4754-8c07-a2d1d07d38f4.jpg"
+    },
+    {
+      "id": "item_1797168410778",
+      "storeId": "store_1797165216103",
+      "name": "Santa Teresa gran reserva",
+      "category": "General",
+      "description": "",
+      "priceUsd": 19,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/mF0h3msq/lico0018.jpg"
     }
-  ],
-  "stateHash": "8f156d7a82d0"
+  ]
 }
