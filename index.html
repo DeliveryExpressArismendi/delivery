@@ -2811,6 +2811,20 @@
               <path d="M25 18v8" stroke="#FFCDD2" stroke-width="2.6" stroke-linecap="round"/>
               <path d="M25 36v8" stroke="#E0E0E0" stroke-width="2.6" stroke-linecap="round"/>
             </g>
+          </svg>`,
+        licor: (color = '#D32F2F', size = 28) => `
+          <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <ellipse cx="32" cy="56" rx="22" ry="3.2" fill="#000" fill-opacity="0.12"/>
+            <rect x="19" y="8" width="8" height="7" rx="1.8" fill="#FFB300" stroke="#7A4F01" stroke-width="1.8"/>
+            <path d="M19 15h8v5l5 5.5c1.2 1.3 1.8 3 1.8 4.8V51a3.2 3.2 0 0 1-3.2 3.2H15.4A3.2 3.2 0 0 1 12.2 51V30.3c0-1.8.6-3.5 1.8-4.8L19 20v-5z" fill="#2E7D32" stroke="#103B14" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M16 30v19" stroke="#81C784" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+            <rect x="14.5" y="32" width="17" height="14" rx="2" fill="#FFF8E1" stroke="#8D5524" stroke-width="1.5"/>
+            <path d="M14.5 36h17v4.5h-17z" fill="#D32F2F"/>
+            <circle cx="23" cy="38.2" r="2.2" fill="#FFD54F"/>
+            <path d="M47 30h4.5a3.5 3.5 0 0 1 3.5 3.5v8a3.5 3.5 0 0 1-3.5 3.5H47" stroke="#5D4037" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M35 26h14v23a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4V26z" fill="#FFB300" stroke="#7A4F01" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M34 25c0-3 2.5-5 5.5-5 1.1 0 2 .3 2.8.8.8-.5 1.7-.8 2.7-.8 3 0 5 2 5 5 0 1.8-1.2 3-3 3H37c-1.8 0-3-1.2-3-3z" fill="#FFFFFF" stroke="#8D5524" stroke-width="1.8"/>
+            <path d="M39 33v14M44 33v14" stroke="#FFE082" stroke-width="2" stroke-linecap="round"/>
           </svg>`
       };
 
@@ -2819,6 +2833,7 @@
         { key: 'desayuno', label: 'Desayuno / Croissant' },
         { key: 'viveres', label: 'Víveres / Carrito' },
         { key: 'farmacia', label: 'Farmacia / Píldora' },
+        { key: 'licor', label: 'Licor / Licorería' },
         { key: 'hotdog', label: 'Perro Caliente' },
         { key: 'empanada', label: 'Empanada' },
         { key: 'arepa', label: 'Arepa' },
@@ -3980,8 +3995,18 @@
           enabled: true
         },
         {
-          id: 'cat_envios',
+          id: 'cat_licor',
           order: 5,
+          label: 'Licorería',
+          iconKey: 'licor',
+          imageUrl: '',
+          actionType: 'filter_category',
+          actionValue: 'licor, licoreria, cerveza, ron, whisky, vino, polar, bebida, trago, alcohol',
+          enabled: true
+        },
+        {
+          id: 'cat_envios',
+          order: 6,
           label: 'Mandados / Envíos',
           iconKey: 'moto',
           imageUrl: '',
@@ -4159,7 +4184,7 @@
         const storesHtml = renderHomeStoresListHtml();
         const activeCat = state.homeCategoryFilter || 'all';
         const visibleCats = getConfiguredPopularCategories().filter((c) => c.enabled !== false);
-        const stripColsClass = visibleCats.length === 3 ? 'cols-3' : (visibleCats.length === 4 || visibleCats.length > 5 ? 'cols-4' : '');
+        const stripColsClass = (visibleCats.length === 3 || visibleCats.length === 6) ? 'cols-3' : (visibleCats.length === 4 || visibleCats.length > 6 ? 'cols-4' : '');
 
         const categoriesHtml = visibleCats.map((cat) => `
           <button type="button" class="cat-tile ${activeCat === cat.id ? 'active' : ''}" data-home-cat="${escapeHtml(cat.id)}">
@@ -4761,7 +4786,7 @@
                       </div>`).join('');
                   })()}
                 </div>
-                <button type="button" class="btn-outline" id="btn-admin-reset-cats" style="min-height:40px;font-size:12.5px">↺ Restaurar 5 categorías ordenadas por defecto</button>
+                <button type="button" class="btn-outline" id="btn-admin-reset-cats" style="min-height:40px;font-size:12.5px">↺ Restaurar categorías ordenadas por defecto</button>
               </div>
               <div class="panel-card" id="gh-config-card">
                 <h3 class="panel-card-title">🐙 Sincronización con GitHub (Publicar Cambios)</h3>
@@ -5884,6 +5909,7 @@
           { chip: '🍔 Pedir comida', text: 'Quiero pedir comida: ' },
           { chip: '🛒 Víveres / Compra', text: 'Necesito víveres / compra: ' },
           { chip: '💊 Farmacia', text: 'Necesito de farmacia: ' },
+          { chip: '🍾 Licorería', text: 'Necesito de licorería: ' },
           { chip: '📦 Mandado / Envío', text: 'Necesito un mandado / envío: ' }
         ];
         const buildMsg = (reqVal, custName, custAddr) => {
