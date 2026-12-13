@@ -1,7 +1,7 @@
 {
-  "version": 170,
-  "releaseTag": "v1.0.170",
-  "updatedAt": "2026-12-13T12:14:57.928Z",
+  "version": 171,
+  "releaseTag": "v1.0.171",
+  "updatedAt": "2026-12-13T12:15:45.262Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -48,28 +48,8 @@
         "enabled": true
       },
       {
-        "id": "cat_viveres",
-        "order": 3,
-        "label": "Víveres",
-        "iconKey": "viveres",
-        "imageUrl": "",
-        "actionType": "filter_category",
-        "actionValue": "vivere, bodega, mercado, producto, tienda, dulce, refresco, bebida",
-        "enabled": true
-      },
-      {
-        "id": "cat_farmacia",
-        "order": 4,
-        "label": "Farmacia",
-        "iconKey": "farmacia",
-        "imageUrl": "",
-        "actionType": "filter_category",
-        "actionValue": "medicina, farmacia, salud, drogueria, medic",
-        "enabled": true
-      },
-      {
         "id": "cat_envios",
-        "order": 5,
+        "order": 3,
         "label": "Mandados / Envíos",
         "iconKey": "moto",
         "imageUrl": "",
@@ -79,7 +59,7 @@
       },
       {
         "id": "cat_1797164048279",
-        "order": 6,
+        "order": 4,
         "label": "Licor",
         "iconKey": "licor",
         "imageUrl": "",
@@ -1170,5 +1150,5 @@
       "imageUrl": "https://i.ibb.co/zhpFqz3d/Screenshot-2026-11-21-21-22-01-415-com-miui-gallery-edit.jpg"
     }
   ],
-  "stateHash": "d6755cd3f6e2"
+  "stateHash": "0e0c8923e273"
 }
