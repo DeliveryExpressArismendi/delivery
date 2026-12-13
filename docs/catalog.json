@@ -1,7 +1,7 @@
 {
-  "version": 203,
-  "releaseTag": "v1.0.203",
-  "updatedAt": "2026-12-13T13:47:45.531Z",
+  "version": 204,
+  "releaseTag": "v1.0.204",
+  "updatedAt": "2026-12-13T13:47:58.021Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1555,5 +1555,6 @@
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/XZwmgrYH/LICOR-DE-WHISKY-GOLD-MEMBER.png"
     }
-  ]
+  ],
+  "stateHash": "138261154a9c"
 }
