@@ -1,7 +1,7 @@
 {
   "version": 176,
   "releaseTag": "v1.0.176",
-  "updatedAt": "2026-12-13T12:41:48.194Z",
+  "updatedAt": "2026-12-13T12:42:30.795Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1179,7 +1179,21 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/Lhky8sR7/D-NQ-NP-803994-MLV77710409599-072024-O.webp"
+    },
+    {
+      "id": "item_1797165736720",
+      "storeId": "store_1797165216103",
+      "name": "Santa Teresa 1796",
+      "category": "General",
+      "description": "",
+      "priceUsd": 95,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/v4vc0vnH/ST1796-botella-canister.jpg"
     }
-  ],
-  "stateHash": "de660b50b388"
+  ]
 }
