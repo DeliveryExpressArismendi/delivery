@@ -1,7 +1,7 @@
 {
   "version": 193,
   "releaseTag": "v1.0.193",
-  "updatedAt": "2026-12-13T13:12:39.041Z",
+  "updatedAt": "2026-12-13T13:17:06.500Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1069,133 +1069,6 @@
       "imageUrl": "https://i.ibb.co/v4vc0vnH/ST1796-botella-canister.jpg"
     },
     {
-      "id": "pili_hamburguesa_clasica",
-      "storeId": "pili_burger",
-      "name": "Hamburguesa Normal",
-      "category": "Hamburguesas",
-      "description": "",
-      "priceUsd": 5,
-      "ingredients": [
-        "carne de hamburguesa",
-        "carne picada",
-        "chorizo",
-        "queso amarillos",
-        "ensalada",
-        "huevo"
-      ],
-      "iconKey": "burger",
-      "isPopular": true,
-      "available": true,
-      "stock": null,
-      "webUrl": "",
-      "imageUrl": "https://i.ibb.co/sdb56Xq0/Screenshot-2026-11-21-20-55-58-437-com-miui-gallery-edit.jpg"
-    },
-    {
-      "id": "pili_hamburguesa_doble",
-      "storeId": "pili_burger",
-      "name": "Hamburguesa Especial",
-      "category": "Hamburguesas",
-      "description": "",
-      "priceUsd": 8,
-      "ingredients": [
-        "Carne picada",
-        "carne de hamburguesa",
-        "chorizo",
-        "tocineta",
-        "pollo",
-        "chuleta ahumada",
-        "ensalada",
-        "salsa y huevo"
-      ],
-      "iconKey": "burger",
-      "isPopular": true,
-      "available": true,
-      "stock": null,
-      "webUrl": "",
-      "imageUrl": "https://i.ibb.co/Swbw4BMx/Screenshot-2026-11-21-20-41-37-459-com-miui-gallery-edit.jpg"
-    },
-    {
-      "id": "pili_pepito_mixto",
-      "storeId": "pili_burger",
-      "name": "Pepito",
-      "category": "Pepitos",
-      "description": "",
-      "priceUsd": 7,
-      "ingredients": [
-        "carne picada",
-        "ensalada",
-        "salsa",
-        "tocineta",
-        "chorizo",
-        "queso amarillo"
-      ],
-      "iconKey": "pepito",
-      "isPopular": true,
-      "available": true,
-      "stock": null,
-      "webUrl": "",
-      "imageUrl": "https://i.ibb.co/nskbBzc9/IMG-20261121-WA0270.jpg"
-    },
-    {
-      "id": "pili_perro_caliente",
-      "storeId": "pili_burger",
-      "name": "Perro Normal",
-      "category": "Perros",
-      "description": "",
-      "priceUsd": 1,
-      "ingredients": [
-        "Papita",
-        "ensalada",
-        "salsa",
-        "salchicha",
-        "queso blanco"
-      ],
-      "iconKey": "hotdog",
-      "isPopular": true,
-      "available": true,
-      "stock": null,
-      "webUrl": "",
-      "imageUrl": "https://i.ibb.co/1J93J2yg/IMG-20261121-WA0306.jpg"
-    },
-    {
-      "id": "pili_refresco_15l",
-      "storeId": "pili_burger",
-      "name": "Refresco 1L",
-      "category": "Refrescos",
-      "description": "",
-      "priceUsd": 1,
-      "ingredients": [],
-      "iconKey": "soda",
-      "isPopular": false,
-      "available": true,
-      "stock": null,
-      "webUrl": "",
-      "imageUrl": "https://i.ibb.co/C5sFF4vC/images-2.jpg"
-    },
-    {
-      "id": "pili_shawarma_arabe",
-      "storeId": "pili_burger",
-      "name": "Shawarma",
-      "category": "Shawarmas",
-      "description": "",
-      "priceUsd": 6,
-      "ingredients": [
-        "Carne picada",
-        "chorizo",
-        "chuleta ahumada",
-        "cocinera",
-        "ensalada",
-        "salsa",
-        "queso amarillo"
-      ],
-      "iconKey": "shawarma",
-      "isPopular": false,
-      "available": true,
-      "stock": null,
-      "webUrl": "",
-      "imageUrl": "https://i.ibb.co/zhpFqz3d/Screenshot-2026-11-21-21-22-01-415-com-miui-gallery-edit.jpg"
-    },
-    {
       "id": "item_1797165909734",
       "storeId": "store_1797165216103",
       "name": "Chimeniaud 0.70",
@@ -1404,7 +1277,148 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/gF96tr8J/IMG-353b11c3-5165-4857-b259-6d4dd1a8f798.jpg"
+    },
+    {
+      "id": "pili_hamburguesa_clasica",
+      "storeId": "pili_burger",
+      "name": "Hamburguesa Normal",
+      "category": "Hamburguesas",
+      "description": "",
+      "priceUsd": 5,
+      "ingredients": [
+        "carne de hamburguesa",
+        "carne picada",
+        "chorizo",
+        "queso amarillos",
+        "ensalada",
+        "huevo"
+      ],
+      "iconKey": "burger",
+      "isPopular": true,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/sdb56Xq0/Screenshot-2026-11-21-20-55-58-437-com-miui-gallery-edit.jpg"
+    },
+    {
+      "id": "pili_hamburguesa_doble",
+      "storeId": "pili_burger",
+      "name": "Hamburguesa Especial",
+      "category": "Hamburguesas",
+      "description": "",
+      "priceUsd": 8,
+      "ingredients": [
+        "Carne picada",
+        "carne de hamburguesa",
+        "chorizo",
+        "tocineta",
+        "pollo",
+        "chuleta ahumada",
+        "ensalada",
+        "salsa y huevo"
+      ],
+      "iconKey": "burger",
+      "isPopular": true,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/Swbw4BMx/Screenshot-2026-11-21-20-41-37-459-com-miui-gallery-edit.jpg"
+    },
+    {
+      "id": "pili_pepito_mixto",
+      "storeId": "pili_burger",
+      "name": "Pepito",
+      "category": "Pepitos",
+      "description": "",
+      "priceUsd": 7,
+      "ingredients": [
+        "carne picada",
+        "ensalada",
+        "salsa",
+        "tocineta",
+        "chorizo",
+        "queso amarillo"
+      ],
+      "iconKey": "pepito",
+      "isPopular": true,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/nskbBzc9/IMG-20261121-WA0270.jpg"
+    },
+    {
+      "id": "pili_perro_caliente",
+      "storeId": "pili_burger",
+      "name": "Perro Normal",
+      "category": "Perros",
+      "description": "",
+      "priceUsd": 1,
+      "ingredients": [
+        "Papita",
+        "ensalada",
+        "salsa",
+        "salchicha",
+        "queso blanco"
+      ],
+      "iconKey": "hotdog",
+      "isPopular": true,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/1J93J2yg/IMG-20261121-WA0306.jpg"
+    },
+    {
+      "id": "pili_refresco_15l",
+      "storeId": "pili_burger",
+      "name": "Refresco 1L",
+      "category": "Refrescos",
+      "description": "",
+      "priceUsd": 1,
+      "ingredients": [],
+      "iconKey": "soda",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/C5sFF4vC/images-2.jpg"
+    },
+    {
+      "id": "pili_shawarma_arabe",
+      "storeId": "pili_burger",
+      "name": "Shawarma",
+      "category": "Shawarmas",
+      "description": "",
+      "priceUsd": 6,
+      "ingredients": [
+        "Carne picada",
+        "chorizo",
+        "chuleta ahumada",
+        "cocinera",
+        "ensalada",
+        "salsa",
+        "queso amarillo"
+      ],
+      "iconKey": "shawarma",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/zhpFqz3d/Screenshot-2026-11-21-21-22-01-415-com-miui-gallery-edit.jpg"
+    },
+    {
+      "id": "item_1797167798672",
+      "storeId": "store_1797165216103",
+      "name": "Cinco Estrella",
+      "category": "General",
+      "description": "",
+      "priceUsd": 7,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/5hSPmXy1/IMG-abf8b902-276e-49fa-944b-45137b32d136.jpg"
     }
-  ],
-  "stateHash": "7a151587d61d"
+  ]
 }
