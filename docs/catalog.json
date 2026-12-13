@@ -1,7 +1,7 @@
 {
   "version": 199,
   "releaseTag": "v1.0.199",
-  "updatedAt": "2026-12-13T13:35:22.780Z",
+  "updatedAt": "2026-12-13T13:35:56.889Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1479,7 +1479,21 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/XxN35T1w/ron-cacique.jpg"
+    },
+    {
+      "id": "item_1797168945580",
+      "storeId": "store_1797165216103",
+      "name": "Cacique 500",
+      "category": "General",
+      "description": "",
+      "priceUsd": 26,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/mWHk9fd/A000000217-fbebad09-593d-453f-86b8-ebddfd8cbef9-400x.jpg"
     }
-  ],
-  "stateHash": "53c4229de6b7"
+  ]
 }
