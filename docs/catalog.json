@@ -1,7 +1,7 @@
 {
   "version": 170,
   "releaseTag": "v1.0.170",
-  "updatedAt": "2026-12-13T12:15:15.707Z",
+  "updatedAt": "2026-12-13T12:15:18.131Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -48,18 +48,8 @@
         "enabled": true
       },
       {
-        "id": "cat_viveres",
-        "order": 3,
-        "label": "Víveres",
-        "iconKey": "viveres",
-        "imageUrl": "",
-        "actionType": "filter_category",
-        "actionValue": "vivere, bodega, mercado, producto, tienda, dulce, refresco, bebida",
-        "enabled": true
-      },
-      {
         "id": "cat_envios",
-        "order": 4,
+        "order": 3,
         "label": "Mandados / Envíos",
         "iconKey": "moto",
         "imageUrl": "",
@@ -69,7 +59,7 @@
       },
       {
         "id": "cat_1797164048279",
-        "order": 5,
+        "order": 4,
         "label": "Licor",
         "iconKey": "licor",
         "imageUrl": "",
