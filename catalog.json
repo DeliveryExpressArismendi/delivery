@@ -1,7 +1,7 @@
 {
-  "version": 169,
-  "releaseTag": "v1.0.169",
-  "updatedAt": "2026-12-13T12:11:50.132Z",
+  "version": 170,
+  "releaseTag": "v1.0.170",
+  "updatedAt": "2026-12-13T12:14:57.928Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -75,6 +75,16 @@
         "imageUrl": "",
         "actionType": "filter_category",
         "actionValue": "moto, envio, mandado, delivery",
+        "enabled": true
+      },
+      {
+        "id": "cat_1797164048279",
+        "order": 6,
+        "label": "Licor",
+        "iconKey": "licor",
+        "imageUrl": "",
+        "actionType": "filter_category",
+        "actionValue": "",
         "enabled": true
       }
     ],
@@ -194,7 +204,9 @@
       "imageUrl": "https://i.ibb.co/JRYv771D/Old-logo-Cervecer-a-Polar-1945-Venezuela.png",
       "chargeDelivery": false,
       "isOpen": true,
-      "quickCategories": []
+      "quickCategories": [
+        "cat_1797164048279"
+      ]
     },
     {
       "id": "store_1797001962933",
@@ -1158,5 +1170,5 @@
       "imageUrl": "https://i.ibb.co/zhpFqz3d/Screenshot-2026-11-21-21-22-01-415-com-miui-gallery-edit.jpg"
     }
   ],
-  "stateHash": "c4374e0c972e"
+  "stateHash": "d6755cd3f6e2"
 }

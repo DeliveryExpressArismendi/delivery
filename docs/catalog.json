@@ -1,7 +1,7 @@
 {
-  "version": 169,
-  "releaseTag": "v1.0.169",
-  "updatedAt": "2026-12-13T12:14:46.283Z",
+  "version": 170,
+  "releaseTag": "v1.0.170",
+  "updatedAt": "2026-12-13T12:14:57.928Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1169,5 +1169,6 @@
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/zhpFqz3d/Screenshot-2026-11-21-21-22-01-415-com-miui-gallery-edit.jpg"
     }
-  ]
+  ],
+  "stateHash": "d6755cd3f6e2"
 }
