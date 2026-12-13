@@ -1,7 +1,7 @@
 {
-  "version": 180,
-  "releaseTag": "v1.0.180",
-  "updatedAt": "2026-12-13T12:49:05.955Z",
+  "version": 181,
+  "releaseTag": "v1.0.181",
+  "updatedAt": "2026-12-13T12:52:38.899Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1239,7 +1239,22 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/5gJvnk55/images-9.jpg"
+    },
+    {
+      "id": "item_1797166295163",
+      "storeId": "store_1797165216103",
+      "name": "La que Manda",
+      "category": "General",
+      "description": "",
+      "priceUsd": 6,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/hJdsKfCc/images-10.jpg"
     }
   ],
-  "stateHash": "351539a00319"
+  "stateHash": "c1742dc83978"
 }
