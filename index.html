@@ -6,6 +6,7 @@
   <title>Delivery Express Arismendi</title>
   <meta name="description" content="Delivery de comida rápida con cálculo en Bolívares y Dólares a tasa del día y factura directa por WhatsApp." />
   <meta name="theme-color" content="#D32F2F" />
+  <meta name="arismendi-ui-rev" content="202612131515" />
 
   <!-- PWA Manifest (Android / Desktop sobre HTTPS / GitHub Pages) -->
   <link rel="manifest" href="manifest.webmanifest" />
@@ -3110,7 +3111,7 @@
           const detected = detectPagesRepo();
           const def = ArismendiDB.DEFAULT_CONFIG.repoSync || {};
           const hasSavedTarget = Boolean(meta.owner || cfgRepo.owner);
-          return {
+          const creds = {
             owner: (meta.owner || cfgRepo.owner || detected.owner || def.owner || '').trim(),
             repo: (meta.repo || cfgRepo.repo || detected.repo || def.repo || '').trim(),
             branch: (meta.branch || cfgRepo.branch || def.branch || 'main').trim() || 'main',
@@ -3124,8 +3125,22 @@
             lastRemoteVersion: Number(meta.lastRemoteVersion || 2),
             lastRemoteReleaseTag: meta.lastRemoteReleaseTag || 'v1.0.2',
             lastRemoteStateHash: meta.lastRemoteStateHash || '',
+            lastRemoteUiHash: meta.lastRemoteUiHash || '',
             hasUnpushedChanges: Boolean(meta.hasUnpushedChanges)
           };
+          syncNativeRepoTarget(creds);
+          return creds;
+        }
+
+        function syncNativeRepoTarget(creds) {
+          try {
+            if (window.AndroidUpdater && typeof window.AndroidUpdater.setRepoTarget === 'function' && creds && creds.owner && creds.repo) {
+              const fp = String(creds.filePath || 'catalog.json').trim().replace(/^\/+/, '');
+              const idx = fp.lastIndexOf('/');
+              const docsPrefix = idx > 0 ? fp.slice(0, idx) : '';
+              window.AndroidUpdater.setRepoTarget(creds.owner, creds.repo, creds.branch || 'main', docsPrefix);
+            }
+          } catch (_) {}
         }
 
         function hasSavedToken() {
@@ -3465,6 +3480,7 @@
           const lVer = Number(creds.lastRemoteVersion || 0);
           if (rVer > lVer) return true;
           if (remoteData.stateHash && creds.lastRemoteStateHash && String(remoteData.stateHash) !== String(creds.lastRemoteStateHash)) return true;
+          if (remoteData.uiHash && creds.lastRemoteUiHash && String(remoteData.uiHash) !== String(creds.lastRemoteUiHash)) return true;
           if (remoteData.releaseTag && creds.lastRemoteReleaseTag && String(remoteData.releaseTag) !== String(creds.lastRemoteReleaseTag) && rVer >= lVer) return true;
           if (!creds.lastRemoteUpdatedAt) return true;
           if (remoteData.updatedAt && String(remoteData.updatedAt) > String(creds.lastRemoteUpdatedAt)) return true;
@@ -3504,6 +3520,309 @@
           return latestVer;
         }
 
+        let lastManifestInfo = null;
+        function getLastManifestInfo() { return lastManifestInfo; }
+
+        function fastHash32(str) {
+          let h = 0x811c9dc5;
+          const s = String(str || '');
+          for (let i = 0; i < s.length; i++) {
+            h ^= s.charCodeAt(i);
+            h = Math.imul(h, 0x01000193);
+          }
+          return (h >>> 0).toString(16).padStart(8, '0');
+        }
+
+        function getLocalUiRev() {
+          const metaEl = document.querySelector('meta[name="arismendi-ui-rev"]');
+          return String((metaEl && metaEl.getAttribute('content')) || '').trim();
+        }
+
+        function getDomUiFingerprint() {
+          const uiRev = getLocalUiRev();
+          const styles = Array.from(document.querySelectorAll('style'));
+          const mainStyle = styles.find((el) => (el.textContent || '').includes('--crimson-deep')) || styles[0];
+          const scripts = Array.from(document.querySelectorAll('script'));
+          const mainScript = scripts.find((el) => (el.textContent || '').includes('ArismendiDB') && (el.textContent || '').length > 40000) || scripts[scripts.length - 1];
+          const styleHash = fastHash32(String((mainStyle && mainStyle.textContent) || '').replace(/\s+/g, ' ').trim());
+          const scriptHash = fastHash32(String((mainScript && mainScript.textContent) || '').replace(/\s+/g, ' ').trim());
+          return {
+            uiRev,
+            styleHash,
+            scriptHash,
+            combined: `${uiRev}:${styleHash}:${scriptHash}`
+          };
+        }
+
+        function extractUiInfoFromHtml(htmlText) {
+          if (
+            typeof htmlText !== 'string' ||
+            htmlText.length < 50000 ||
+            !htmlText.includes('<title>Delivery Express Arismendi</title>') ||
+            !htmlText.includes('ArismendiDB') ||
+            !htmlText.includes('</html>')
+          ) {
+            return null;
+          }
+          let uiRev = '';
+          const m1 = htmlText.match(/<meta[^>]+name=["']arismendi-ui-rev["'][^>]+content=["']([^"']+)["']/i);
+          const m2 = htmlText.match(/<meta[^>]+content=["']([^"']+)["'][^>]+name=["']arismendi-ui-rev["']/i);
+          uiRev = String((m1 && m1[1]) || (m2 && m2[1]) || '').trim();
+
+          let styleRaw = '';
+          const styleMatches = [...htmlText.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)];
+          for (const sm of styleMatches) {
+            if (sm[1] && sm[1].includes('--crimson-deep')) {
+              styleRaw = sm[1];
+              break;
+            }
+          }
+          let scriptRaw = '';
+          const scriptMatches = [...htmlText.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)];
+          for (const scm of scriptMatches) {
+            if (scm[1] && scm[1].includes('ArismendiDB') && scm[1].length > 40000) {
+              scriptRaw = scm[1];
+              break;
+            }
+          }
+          if (!scriptRaw) return null;
+          const styleHash = fastHash32(styleRaw.replace(/\s+/g, ' ').trim());
+          const scriptHash = fastHash32(scriptRaw.replace(/\s+/g, ' ').trim());
+          return {
+            uiRev,
+            styleHash,
+            scriptHash,
+            combined: `${uiRev}:${styleHash}:${scriptHash}`
+          };
+        }
+
+        function isRemoteHtmlUpdateSafeToApply(localInfo, remoteInfo, manifestInfo, localMeta) {
+          const localRev = Number(localInfo.uiRev || 0);
+          const remoteRev = Number(remoteInfo.uiRev || 0);
+          if (localRev > 0 && remoteRev === 0) {
+            return { shouldUpdate: false, reason: 'no_downgrade_missing_rev' };
+          }
+          if (remoteRev < localRev) {
+            return { shouldUpdate: false, reason: 'no_downgrade_older_rev' };
+          }
+          if (remoteRev > localRev) {
+            return { shouldUpdate: true, reason: 'newer_ui_rev' };
+          }
+          if (remoteInfo.combined !== localInfo.combined) {
+            if (
+              manifestInfo &&
+              manifestInfo.version &&
+              localMeta &&
+              localMeta.lastRemoteVersion &&
+              Number(manifestInfo.version) < Number(localMeta.lastRemoteVersion)
+            ) {
+              return { shouldUpdate: false, reason: 'no_downgrade_older_manifest' };
+            }
+            return { shouldUpdate: true, reason: 'ui_content_changed' };
+          }
+          return { shouldUpdate: false, reason: 'up_to_date' };
+        }
+
+        async function purgeWebAppCachesAndUpdateSw() {
+          try {
+            if ('caches' in window) {
+              const keys = await caches.keys();
+              await Promise.all(keys.map((k) => caches.delete(k)));
+            }
+          } catch (_) {}
+          try {
+            if ('serviceWorker' in navigator) {
+              const reg = await navigator.serviceWorker.getRegistration();
+              if (reg) {
+                const targetWorker = reg.active || reg.waiting || reg.installing;
+                if (targetWorker) {
+                  await new Promise((resolve) => {
+                    const ch = new MessageChannel();
+                    const timer = setTimeout(resolve, 1200);
+                    ch.port1.onmessage = () => {
+                      clearTimeout(timer);
+                      resolve();
+                    };
+                    try {
+                      targetWorker.postMessage({ type: 'PURGE_ALL_CACHES' }, [ch.port2]);
+                    } catch (_) {
+                      clearTimeout(timer);
+                      resolve();
+                    }
+                  });
+                }
+                if (reg.waiting) {
+                  try { reg.waiting.postMessage({ type: 'SKIP_WAITING' }); } catch (_) {}
+                }
+                await reg.update().catch(() => {});
+              }
+            }
+          } catch (_) {}
+        }
+
+        let uiUpdateInFlight = null;
+        async function checkAndApplyUiUpdate(opts = {}) {
+          if (uiUpdateInFlight) return uiUpdateInFlight;
+          uiUpdateInFlight = (async () => {
+            if (navigator.onLine === false) return { updated: false, reason: 'offline' };
+            const force = Boolean(opts.force);
+            const useApi = Boolean(opts.useApi);
+            const creds = getCreds();
+            const manifestInfo = opts.manifestInfo || lastManifestInfo || (await checkRemoteVersionManifest(creds).catch(() => null));
+            if (manifestInfo) lastManifestInfo = manifestInfo;
+
+            const isApkBridge = Boolean(window.AndroidUpdater && typeof window.AndroidUpdater.applyLiveHtml === 'function');
+            const localInfo = getDomUiFingerprint();
+            const localMeta = getMeta();
+
+            // Si version.json reporta mismo uiHash ya aplicado y no es chequeo manual/forzado, evita descargar index.html completo
+            if (
+              !force &&
+              manifestInfo &&
+              manifestInfo.uiHash &&
+              localMeta.lastRemoteUiHash &&
+              String(manifestInfo.uiHash) === String(localMeta.lastRemoteUiHash) &&
+              localInfo.uiRev
+            ) {
+              return { updated: false, reason: 'ui_hash_matched' };
+            }
+
+            if (isApkBridge) {
+              let remoteHtml = '';
+              const htmlCandidates = [];
+              const preferredHtml = creds.filePath && creds.filePath.includes('/')
+                ? creds.filePath.replace(/[^/]+$/, 'index.html')
+                : 'docs/index.html';
+              htmlCandidates.push(preferredHtml);
+              if (!htmlCandidates.includes('docs/index.html')) htmlCandidates.push('docs/index.html');
+              if (!htmlCandidates.includes('index.html')) htmlCandidates.push('index.html');
+
+              if (creds.owner && creds.repo && (creds.token || force || useApi)) {
+                for (const p of htmlCandidates) {
+                  try {
+                    const resp = await fetchContentsApi(creds, p);
+                    if (resp && resp.ok) {
+                      const json = await resp.json();
+                      if (json && json.content) {
+                        const decoded = base64ToUtf8(json.content);
+                        if (extractUiInfoFromHtml(decoded)) {
+                          remoteHtml = decoded;
+                          break;
+                        }
+                      }
+                    }
+                  } catch (_) {}
+                }
+              }
+
+              if (!remoteHtml && creds.owner && creds.repo) {
+                const rawUrls = htmlCandidates.map(
+                  (p) => `https://raw.githubusercontent.com/${encodeURIComponent(creds.owner)}/${encodeURIComponent(creds.repo)}/${encodeURIComponent(creds.branch)}/${encodeRepoPath(p)}?t=${Date.now()}`
+                );
+                if (creds.owner && creds.repo) {
+                  rawUrls.push(`https://${encodeURIComponent(creds.owner)}.github.io/${encodeURIComponent(creds.repo)}/index.html?t=${Date.now()}`);
+                }
+                for (const url of rawUrls) {
+                  try {
+                    const r = await fetch(url, { cache: 'no-store' });
+                    if (!r.ok) continue;
+                    const txt = await r.text();
+                    if (extractUiInfoFromHtml(txt)) {
+                      remoteHtml = txt;
+                      break;
+                    }
+                  } catch (_) {}
+                }
+              }
+
+              if (!remoteHtml) return { updated: false, reason: 'fetch_failed' };
+              const remoteInfo = extractUiInfoFromHtml(remoteHtml);
+              if (!remoteInfo) return { updated: false, reason: 'invalid_html' };
+
+              const decision = isRemoteHtmlUpdateSafeToApply(localInfo, remoteInfo, manifestInfo, localMeta);
+              if (!decision.shouldUpdate) {
+                if (manifestInfo && manifestInfo.uiHash) saveMeta({ lastRemoteUiHash: String(manifestInfo.uiHash) });
+                return { updated: false, reason: decision.reason };
+              }
+
+              const nextUiHash = String((manifestInfo && manifestInfo.uiHash) || remoteInfo.scriptHash);
+              const nextVer = Number((manifestInfo && manifestInfo.version) || creds.lastRemoteVersion || 0);
+              saveMeta({ lastRemoteUiHash: nextUiHash });
+              showToast('🎨 Nueva actualización visual descargada. Aplicando...');
+              window.AndroidUpdater.applyLiveHtml(
+                remoteHtml,
+                String(remoteInfo.uiRev || ''),
+                nextUiHash,
+                nextVer
+              );
+              return { updated: true, reason: decision.reason };
+            }
+
+            // Modo Web / PWA instalada en GitHub Pages o HTTPS
+            if (location.protocol !== 'http:' && location.protocol !== 'https:') {
+              return { updated: false, reason: 'non_http_origin' };
+            }
+
+            let guard = null;
+            try {
+              const rawGuard = sessionStorage.getItem('arismendi_ui_reload_guard');
+              if (rawGuard) guard = JSON.parse(rawGuard);
+            } catch (_) {}
+            if (!force && guard && (Date.now() - Number(guard.ts || 0) < 20000)) {
+              return { updated: false, reason: 'cooldown' };
+            }
+
+            if ('serviceWorker' in navigator) {
+              navigator.serviceWorker.getRegistration().then((reg) => {
+                if (reg) reg.update().catch(() => {});
+              }).catch(() => {});
+            }
+
+            let remoteHtml = '';
+            try {
+              const resp = await fetch(`./index.html?t=${Date.now()}`, { cache: 'no-store' });
+              if (resp && resp.ok) {
+                remoteHtml = await resp.text();
+              }
+            } catch (_) {}
+
+            const remoteInfo = extractUiInfoFromHtml(remoteHtml);
+            if (!remoteInfo) return { updated: false, reason: 'invalid_remote_html' };
+
+            const decision = isRemoteHtmlUpdateSafeToApply(localInfo, remoteInfo, manifestInfo, localMeta);
+            if (!decision.shouldUpdate) {
+              if (manifestInfo && manifestInfo.uiHash) {
+                saveMeta({ lastRemoteUiHash: String(manifestInfo.uiHash) });
+              }
+              return { updated: false, reason: decision.reason };
+            }
+
+            if (!force && guard && guard.fp === remoteInfo.combined && (Date.now() - Number(guard.ts || 0) < 120000)) {
+              return { updated: false, reason: 'already_attempted_fp' };
+            }
+
+            try {
+              sessionStorage.setItem(
+                'arismendi_ui_reload_guard',
+                JSON.stringify({ ts: Date.now(), fp: remoteInfo.combined })
+              );
+            } catch (_) {}
+
+            if (manifestInfo && manifestInfo.uiHash) {
+              saveMeta({ lastRemoteUiHash: String(manifestInfo.uiHash) });
+            }
+            showToast('🎨 Nueva versión visual detectada. Actualizando app...');
+            await purgeWebAppCachesAndUpdateSw();
+            setTimeout(() => {
+              window.location.reload();
+            }, 420);
+            return { updated: true, reason: decision.reason };
+          })().finally(() => {
+            uiUpdateInFlight = null;
+          });
+          return uiUpdateInFlight;
+        }
+
         async function pullRemoteCatalog(forceManual = false, credsOverride = null, options = {}) {
           const creds = credsOverride ? { ...getCreds(), ...credsOverride } : getCreds();
           if (!forceManual && creds.hasUnpushedChanges) return false;
@@ -3519,6 +3838,7 @@
 
           // Verifica rápido si el robot de GitHub publicó una versión nueva en version.json
           const manifestInfo = await checkRemoteVersionManifest(creds);
+          if (manifestInfo) lastManifestInfo = manifestInfo;
           const manifestHasUpdate = hasVersionChanged(creds, manifestInfo);
 
           const shouldTryApi = Boolean(creds.owner && creds.repo && (creds.token || forceManual || options.useApi || manifestHasUpdate));
@@ -3618,12 +3938,14 @@
           hasSavedToken,
           hasEverSynced,
           getLastPublicOutcome,
+          getLastManifestInfo,
           saveCreds,
           markUnpushedChanges,
           triggerAutoCloudPush,
           testConnection,
           pushCatalog,
-          pullRemoteCatalog
+          pullRemoteCatalog,
+          checkAndApplyUiUpdate
         };
       })();
 
@@ -6438,11 +6760,17 @@
         if (byId('btn-quick-rate')) byId('btn-quick-rate').onclick = () => requestAdminAccess(openQuickRateModal);
         if (byId('btn-open-admin')) byId('btn-open-admin').onclick = () => requestAdminAccess(() => goView('admin'));
         const triggerManualSync = async () => {
-          showToast('Sincronizando cambios desde GitHub...');
+          showToast('Sincronizando catálogo y diseño desde GitHub...');
           try {
             const ok = await GitHubSync.pullRemoteCatalog(true, null, { useApi: true });
+            const uiRes = await GitHubSync.checkAndApplyUiUpdate({
+              force: true,
+              useApi: true,
+              manifestInfo: GitHubSync.getLastManifestInfo()
+            });
+            if (uiRes && uiRes.updated) return;
             render();
-            showToast(ok ? '✅ Catálogo, locales, stock y tasa actualizados' : '✅ Ya estás al día');
+            showToast(ok ? '✅ Catálogo, locales, stock y tasa actualizados' : '✅ Ya estás en la última versión');
           } catch (err) {
             showToast(err && err.message ? err.message : 'No se pudo sincronizar');
           }
@@ -7389,6 +7717,7 @@
       // Sincronización automática en la nube en tiempo real para TODOS los dispositivos instalados
       let realtimeSyncTimer = null;
       let lastApiCheckAt = 0;
+      let lastUiCheckAt = 0;
       function startRealtimeSyncLoop() {
         if (realtimeSyncTimer) return;
         const runBackgroundPull = async (forceApiCheck = false) => {
@@ -7405,6 +7734,15 @@
               const verTag = GitHubSync.getCreds().lastRemoteReleaseTag || 'nueva';
               render();
               showToast(`🔄 Versión ${verTag} descargada: precios, stock y locales actualizados`);
+            }
+            const shouldCheckUi = forceApiCheck || updated || (now - lastUiCheckAt >= 45000);
+            if (shouldCheckUi) {
+              lastUiCheckAt = now;
+              await GitHubSync.checkAndApplyUiUpdate({
+                force: false,
+                useApi,
+                manifestInfo: GitHubSync.getLastManifestInfo()
+              });
             }
           } catch (_) {}
         };
@@ -7641,7 +7979,40 @@
       render();
 
       if ((location.protocol === 'http:' || location.protocol === 'https:') && 'serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        let swReloading = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (swReloading) return;
+          let guardTs = 0;
+          try {
+            const g = JSON.parse(sessionStorage.getItem('arismendi_ui_reload_guard') || '{}');
+            guardTs = Number(g.ts || 0);
+          } catch (_) {}
+          if (Date.now() - guardTs < 15000) return;
+          swReloading = true;
+          try {
+            sessionStorage.setItem('arismendi_ui_reload_guard', JSON.stringify({ ts: Date.now(), fp: 'sw_ctrl' }));
+          } catch (_) {}
+          window.location.reload();
+        });
+
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+          if (reg.waiting) {
+            try { reg.waiting.postMessage({ type: 'SKIP_WAITING' }); } catch (_) {}
+          }
+          reg.addEventListener('updatefound', () => {
+            const nw = reg.installing;
+            if (!nw) return;
+            nw.addEventListener('statechange', () => {
+              if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                try { nw.postMessage({ type: 'SKIP_WAITING' }); } catch (_) {}
+              }
+            });
+          });
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) reg.update().catch(() => {});
+          });
+          reg.update().catch(() => {});
+        }).catch(() => {});
       }
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
@@ -7717,11 +8088,17 @@
         if (splashHint) splashHint.textContent = 'Sincronizando catálogo y tasa desde la nube...';
         try {
           lastApiCheckAt = Date.now();
+          lastUiCheckAt = Date.now();
           const updated = await GitHubSync.pullRemoteCatalog(false, null, { useApi: true });
           if (updated) {
             render();
             if (splashDismissed) showToast('☁️ Catálogo descargado desde GitHub');
           }
+          await GitHubSync.checkAndApplyUiUpdate({
+            force: false,
+            useApi: false,
+            manifestInfo: GitHubSync.getLastManifestInfo()
+          });
         } catch (_) {}
         initialBootReady = true;
         onBootReadyAndSplashDone();
