@@ -1,7 +1,7 @@
 {
   "version": 207,
   "releaseTag": "v1.0.207",
-  "updatedAt": "2026-12-13T13:56:17.842Z",
+  "updatedAt": "2026-12-13T13:57:01.538Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1599,7 +1599,21 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/4Z8TcsZW/images-12.jpg"
+    },
+    {
+      "id": "item_1797170199686",
+      "storeId": "store_1797165216103",
+      "name": "Anís Cartujo",
+      "category": "General",
+      "description": "",
+      "priceUsd": 11,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/v421QXGh/001-010-004v1.jpg"
     }
-  ],
-  "stateHash": "28bd2331ce48"
+  ]
 }
