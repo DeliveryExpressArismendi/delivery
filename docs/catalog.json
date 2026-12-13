@@ -1,7 +1,7 @@
 {
-  "version": 184,
-  "releaseTag": "v1.0.184",
-  "updatedAt": "2026-12-13T13:02:18.323Z",
+  "version": 185,
+  "releaseTag": "v1.0.185",
+  "updatedAt": "2026-12-13T13:02:29.645Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1315,5 +1315,6 @@
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/4wSPxgzv/Mesa-de-trabajo-1-copia.jpg"
     }
-  ]
+  ],
+  "stateHash": "1f931cbf8c57"
 }
