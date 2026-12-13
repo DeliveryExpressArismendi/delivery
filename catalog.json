@@ -1,7 +1,7 @@
 {
-  "version": 198,
-  "releaseTag": "v1.0.198",
-  "updatedAt": "2026-12-13T13:31:42.155Z",
+  "version": 199,
+  "releaseTag": "v1.0.199",
+  "updatedAt": "2026-12-13T13:35:22.780Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1471,7 +1471,7 @@
       "name": "Cacique 500",
       "category": "General",
       "description": "",
-      "priceUsd": 26,
+      "priceUsd": 16,
       "ingredients": [],
       "iconKey": "licor",
       "isPopular": false,
@@ -1481,5 +1481,5 @@
       "imageUrl": "https://i.ibb.co/XxN35T1w/ron-cacique.jpg"
     }
   ],
-  "stateHash": "db2adeaf18fd"
+  "stateHash": "53c4229de6b7"
 }
