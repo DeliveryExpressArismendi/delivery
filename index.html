@@ -807,6 +807,179 @@
 
     .menu-card:active { transform: scale(0.992); }
 
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 6px 16px 18px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 560px) {
+      .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .product-grid .empty-state {
+      grid-column: 1 / -1;
+    }
+
+    .product-grid-card {
+      background: var(--surface);
+      border: 1px solid rgba(26, 28, 30, 0.06);
+      border-radius: 20px;
+      padding: 10px 11px 12px;
+      box-shadow: 0 6px 18px rgba(24, 10, 10, 0.07);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      min-width: 0;
+      transition: transform 140ms ease, box-shadow 180ms ease;
+    }
+
+    .product-grid-card:active { transform: scale(0.975); }
+
+    .product-grid-media {
+      width: 100%;
+      height: 112px;
+      border-radius: 15px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF6F4 100%);
+      border: 1px solid rgba(211, 47, 47, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 140ms ease;
+    }
+
+    .product-grid-media:active { transform: scale(0.96); }
+
+    .product-grid-media .media-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-grid-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      z-index: 2;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--crimson-primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-grid-badge.is-out {
+      background: #FFEBEE;
+      color: #B00020;
+    }
+
+    .product-grid-badge.is-low {
+      background: #FFF8E1;
+      color: #8D5800;
+    }
+
+    .product-grid-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .product-grid-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.24;
+      color: var(--text-main);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .product-grid-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .product-grid-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .product-grid-price-col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .product-grid-usd {
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--crimson-primary);
+      line-height: 1.1;
+    }
+
+    .product-grid-bs {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--crimson-deep);
+      background: var(--coral-soft);
+      padding: 2px 6px;
+      border-radius: 6px;
+      width: fit-content;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .product-grid-add-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      border: none;
+      background: var(--gradient-red);
+      color: #fff;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(211, 47, 47, 0.28);
+      transition: transform 120ms ease;
+    }
+
+    .product-grid-add-btn:active { transform: scale(0.92); }
+    .product-grid-add-btn:disabled {
+      background: #E2E5E9;
+      color: #8E949B;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
     .menu-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 
     .menu-item-icon {
@@ -4319,31 +4492,32 @@
             const stockNum = hasFiniteStock ? Number(item.stock) : null;
             const safeItemWeb = sanitizeWebUrl(item.webUrl);
             const safeItemImg = sanitizeMediaSrc(item.imageUrl);
+            const statusBadge = !isItemAvailable(item)
+              ? '<span class="product-grid-badge is-out">Agotado</span>'
+              : (hasFiniteStock && stockNum <= 5
+                ? `<span class="product-grid-badge is-low">Quedan ${stockNum}</span>`
+                : (item.isPopular ? '<span class="product-grid-badge">★ Top</span>' : ''));
+            const subLabel = item.description || item.category || '';
             return `
-            <div class="menu-card" data-customize-item="${escapeHtml(item.id)}" style="${avail ? '' : 'opacity:0.65'}">
-              <div class="menu-card-top">
-                <div style="display:flex;gap:12px;align-items:flex-start;flex:1;min-width:0">
-                  <div class="menu-item-icon clickable-media" data-zoom-item="${escapeHtml(item.id)}" role="button" tabindex="0" aria-label="Ver imagen ampliada de ${escapeHtml(item.name)}" title="Toca para ampliar imagen">${renderVisualMedia(item.iconKey, item.imageUrl, 42, '', item.name)}${safeItemImg ? '<span class="zoom-badge" aria-hidden="true">🔍</span>' : ''}</div>
-                  <div style="min-width:0">
-                    <div>
-                      <span class="cat-kicker">${escapeHtml(item.category)}</span>
-                      ${item.isPopular ? '<span class="popular-tag">Top</span>' : ''}
-                      ${!isItemAvailable(item) ? '<span class="popular-tag" style="background:#FFEBEE;color:#B00020">Agotado</span>' : (hasFiniteStock && stockNum <= 5 ? `<span class="popular-tag" style="background:#FFF8E1;color:#8D5800">Quedan ${stockNum}</span>` : '')}
-                    </div>
-                    <h3 class="menu-item-title">${escapeHtml(item.name)}</h3>
-                  </div>
+            <div class="product-grid-card" data-customize-item="${escapeHtml(item.id)}" style="${avail ? '' : 'opacity:0.65'}">
+              <div>
+                <div class="product-grid-media clickable-media" data-zoom-item="${escapeHtml(item.id)}" role="button" tabindex="0" aria-label="Ver imagen ampliada de ${escapeHtml(item.name)}" title="Toca para ampliar imagen">
+                  ${statusBadge}
+                  ${renderVisualMedia(item.iconKey, item.imageUrl, 74, '', item.name)}
+                  ${safeItemImg ? '<span class="zoom-badge" aria-hidden="true">🔍</span>' : ''}
                 </div>
-                <div class="dual-price">
-                  <span class="price-usd">${formatUsd(item.priceUsd)}</span>
-                  <span class="price-bs">${formatBs(item.priceUsd, rate)}</span>
+                <div class="product-grid-info" style="margin-top:9px">
+                  <h3 class="product-grid-title">${escapeHtml(item.name)}</h3>
+                  ${subLabel ? `<div class="product-grid-sub">${escapeHtml(subLabel)}</div>` : ''}
+                  ${safeItemWeb ? `<div style="margin-top:3px"><a class="web-link-pill web-link-pill--soft" style="padding:3px 7px;font-size:10.5px" href="${escapeHtml(safeItemWeb)}" target="_blank" rel="noopener noreferrer" data-stop-card>🔗 ${escapeHtml(getShortLinkHost(safeItemWeb))} ↗</a></div>` : ''}
                 </div>
               </div>
-              ${item.description ? `<p class="menu-item-desc">${escapeHtml(item.description)}</p>` : ''}
-              ${safeItemWeb ? `<div><a class="web-link-pill web-link-pill--card" href="${escapeHtml(safeItemWeb)}" target="_blank" rel="noopener noreferrer" data-stop-card>🔗 ${escapeHtml(getShortLinkHost(safeItemWeb))} ↗</a></div>` : ''}
-              ${(item.ingredients && item.ingredients.length) ? `<div class="ingredients-box"><strong>Opciones / Ingredientes:</strong> ${escapeHtml(item.ingredients.join(' • '))}</div>` : ''}
-              <div class="card-btn-row">
-                <button class="btn-outline" data-customize-item="${escapeHtml(item.id)}">${(item.ingredients && item.ingredients.length) ? 'Personalizar' : 'Ver detalle'}</button>
-                <button class="btn-primary" data-quick-add="${escapeHtml(item.id)}" ${avail ? '' : 'disabled'}>${isStoreOpen ? (isItemAvailable(item) ? '+ Agregar' : 'Agotado') : 'Local cerrado'}</button>
+              <div class="product-grid-footer">
+                <div class="product-grid-price-col">
+                  <span class="product-grid-usd">${formatUsd(item.priceUsd)}</span>
+                  <span class="product-grid-bs">${formatBs(item.priceUsd, rate)}</span>
+                </div>
+                <button type="button" class="product-grid-add-btn" data-quick-add="${escapeHtml(item.id)}" aria-label="${avail ? `Agregar ${escapeHtml(item.name)}` : 'Producto no disponible'}" ${avail ? '' : 'disabled'}>${avail ? '+' : '×'}</button>
               </div>
             </div>`;
           }).join('');
@@ -4408,7 +4582,7 @@
               </div>
             </div>` : ''}
           <div class="chips-row">${chipsHtml}</div>
-          <div class="stack-list" id="store-items-list">${itemsHtml}</div>
+          <div class="product-grid" id="store-items-list">${itemsHtml}</div>
           ${renderFloatingCartBar()}`;
       }
 
