@@ -1,7 +1,7 @@
 {
-  "version": 189,
-  "releaseTag": "v1.0.189",
-  "updatedAt": "2026-12-13T13:06:43.930Z",
+  "version": 190,
+  "releaseTag": "v1.0.190",
+  "updatedAt": "2026-12-13T13:07:02.679Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1344,7 +1344,22 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/gbhTPJy8/whisky-high-class-700ml.jpg"
+    },
+    {
+      "id": "item_1797167195565",
+      "storeId": "store_1797165216103",
+      "name": "Jhon Master",
+      "category": "General",
+      "description": "",
+      "priceUsd": 8,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/wNqrL6Sx/IMG-729ff643-6d2e-4a4b-8545-6f07cddff14e.jpg"
     }
   ],
-  "stateHash": "65c0a27519b1"
+  "stateHash": "9ea6e1cd4549"
 }
