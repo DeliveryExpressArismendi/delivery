@@ -1,7 +1,7 @@
 {
   "version": 203,
   "releaseTag": "v1.0.203",
-  "updatedAt": "2026-12-13T13:46:51.975Z",
+  "updatedAt": "2026-12-13T13:47:45.531Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1539,7 +1539,21 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/gbHs4Lvs/images-8.jpg"
+    },
+    {
+      "id": "item_1797169642844",
+      "storeId": "store_1797165216103",
+      "name": "Gord Member",
+      "category": "General",
+      "description": "",
+      "priceUsd": 9,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/XZwmgrYH/LICOR-DE-WHISKY-GOLD-MEMBER.png"
     }
-  ],
-  "stateHash": "2507ee686433"
+  ]
 }
