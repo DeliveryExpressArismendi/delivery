@@ -1,7 +1,7 @@
 {
   "version": 182,
   "releaseTag": "v1.0.182",
-  "updatedAt": "2026-12-13T12:54:35.225Z",
+  "updatedAt": "2026-12-13T12:56:39.308Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1269,7 +1269,21 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/3y4M9kKZ/IMG-cd66c4ea-2313-43df-9740-7c00dc59bfdc.jpg"
+    },
+    {
+      "id": "item_1797166580541",
+      "storeId": "store_1797165216103",
+      "name": "Ronaldo",
+      "category": "General",
+      "description": "",
+      "priceUsd": 4,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/sdgdMKLZ/IMG-cc472310-1da2-40de-a7d9-e15f5a6b1f54.jpg"
     }
-  ],
-  "stateHash": "d962930c14d6"
+  ]
 }
