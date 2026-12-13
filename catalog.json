@@ -1,7 +1,7 @@
 {
-  "version": 183,
-  "releaseTag": "v1.0.183",
-  "updatedAt": "2026-12-13T12:56:51.873Z",
+  "version": 184,
+  "releaseTag": "v1.0.184",
+  "updatedAt": "2026-12-13T12:59:06.653Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1284,7 +1284,22 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/sdgdMKLZ/IMG-cc472310-1da2-40de-a7d9-e15f5a6b1f54.jpg"
+    },
+    {
+      "id": "item_1797166711435",
+      "storeId": "store_1797165216103",
+      "name": "RP",
+      "category": "General",
+      "description": "",
+      "priceUsd": 4,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/fdszYw96/Img-Thumb.jpg"
     }
   ],
-  "stateHash": "c8db270a228d"
+  "stateHash": "76c4f7dadfdd"
 }
