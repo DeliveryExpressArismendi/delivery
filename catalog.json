@@ -1,7 +1,7 @@
 {
-  "version": 201,
-  "releaseTag": "v1.0.201",
-  "updatedAt": "2026-12-13T13:41:49.764Z",
+  "version": 202,
+  "releaseTag": "v1.0.202",
+  "updatedAt": "2026-12-13T13:46:00.316Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1509,7 +1509,22 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/8gTJ2frs/2-Imagenes-de-Productos-40.png"
+    },
+    {
+      "id": "item_1797169537451",
+      "storeId": "store_1797165216103",
+      "name": "Arauca",
+      "category": "General",
+      "description": "",
+      "priceUsd": 6,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/DPcrm5J4/images-7.jpg"
     }
   ],
-  "stateHash": "5e1453cb2e7d"
+  "stateHash": "21a500e5cb1f"
 }

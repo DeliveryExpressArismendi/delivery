@@ -1,7 +1,7 @@
 {
-  "version": 201,
-  "releaseTag": "v1.0.201",
-  "updatedAt": "2026-12-13T13:45:45.784Z",
+  "version": 202,
+  "releaseTag": "v1.0.202",
+  "updatedAt": "2026-12-13T13:46:00.316Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1525,5 +1525,6 @@
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/DPcrm5J4/images-7.jpg"
     }
-  ]
+  ],
+  "stateHash": "21a500e5cb1f"
 }
