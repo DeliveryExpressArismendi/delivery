@@ -1,7 +1,7 @@
 {
   "version": 184,
   "releaseTag": "v1.0.184",
-  "updatedAt": "2026-12-13T12:59:06.653Z",
+  "updatedAt": "2026-12-13T13:02:18.323Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1299,7 +1299,21 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/fdszYw96/Img-Thumb.jpg"
+    },
+    {
+      "id": "item_1797166895694",
+      "storeId": "store_1797165216103",
+      "name": "360",
+      "category": "General",
+      "description": "",
+      "priceUsd": 4,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/4wSPxgzv/Mesa-de-trabajo-1-copia.jpg"
     }
-  ],
-  "stateHash": "76c4f7dadfdd"
+  ]
 }
