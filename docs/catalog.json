@@ -1,7 +1,7 @@
 {
   "version": 188,
   "releaseTag": "v1.0.188",
-  "updatedAt": "2026-12-13T13:05:49.572Z",
+  "updatedAt": "2026-12-13T13:06:30.869Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1344,22 +1344,6 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/gbhTPJy8/whisky-high-class-700ml.jpg"
-    },
-    {
-      "id": "item_1797167105415",
-      "storeId": "store_1797001962933",
-      "name": "Jhon Master",
-      "category": "General",
-      "description": "",
-      "priceUsd": 8,
-      "ingredients": [],
-      "iconKey": "burger",
-      "isPopular": false,
-      "available": true,
-      "stock": null,
-      "webUrl": "",
-      "imageUrl": "https://i.ibb.co/wNqrL6Sx/IMG-729ff643-6d2e-4a4b-8545-6f07cddff14e.jpg"
     }
-  ],
-  "stateHash": "2b8edf29f6b3"
+  ]
 }
