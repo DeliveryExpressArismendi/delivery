@@ -1,7 +1,7 @@
 {
-  "version": 197,
-  "releaseTag": "v1.0.197",
-  "updatedAt": "2026-12-13T13:31:28.599Z",
+  "version": 198,
+  "releaseTag": "v1.0.198",
+  "updatedAt": "2026-12-13T13:31:42.155Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1480,5 +1480,6 @@
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/XxN35T1w/ron-cacique.jpg"
     }
-  ]
+  ],
+  "stateHash": "db2adeaf18fd"
 }
