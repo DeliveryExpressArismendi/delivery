@@ -1,7 +1,7 @@
 {
-  "version": 190,
-  "releaseTag": "v1.0.190",
-  "updatedAt": "2026-12-13T13:07:02.679Z",
+  "version": 191,
+  "releaseTag": "v1.0.191",
+  "updatedAt": "2026-12-13T13:09:47.068Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1359,7 +1359,22 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/wNqrL6Sx/IMG-729ff643-6d2e-4a4b-8545-6f07cddff14e.jpg"
+    },
+    {
+      "id": "item_1797167347173",
+      "storeId": "store_1797165216103",
+      "name": "Glen Wallace",
+      "category": "General",
+      "description": "",
+      "priceUsd": 8,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/zHFJ77hs/IMG-6c2a8047-23b3-4176-a80b-6213c0dd9609.jpg"
     }
   ],
-  "stateHash": "9ea6e1cd4549"
+  "stateHash": "ad10f76c0609"
 }
