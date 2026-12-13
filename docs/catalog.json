@@ -1,7 +1,7 @@
 {
   "version": 186,
   "releaseTag": "v1.0.186",
-  "updatedAt": "2026-12-13T13:03:31.803Z",
+  "updatedAt": "2026-12-13T13:04:32.031Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1329,7 +1329,21 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/GyC5Rr5/images-6.jpg"
+    },
+    {
+      "id": "item_1797167049154",
+      "storeId": "store_1797165216103",
+      "name": "High Class",
+      "category": "General",
+      "description": "",
+      "priceUsd": 8,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/gbhTPJy8/whisky-high-class-700ml.jpg"
     }
-  ],
-  "stateHash": "b7ed8f49d431"
+  ]
 }
