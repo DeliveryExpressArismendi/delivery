@@ -1,7 +1,7 @@
 {
-  "version": 186,
-  "releaseTag": "v1.0.186",
-  "updatedAt": "2026-12-13T13:04:32.031Z",
+  "version": 187,
+  "releaseTag": "v1.0.187",
+  "updatedAt": "2026-12-13T13:04:46.297Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1345,5 +1345,6 @@
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/gbhTPJy8/whisky-high-class-700ml.jpg"
     }
-  ]
+  ],
+  "stateHash": "65c0a27519b1"
 }
