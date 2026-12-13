@@ -1,7 +1,7 @@
 {
-  "version": 196,
-  "releaseTag": "v1.0.196",
-  "updatedAt": "2026-12-13T13:29:57.239Z",
+  "version": 197,
+  "releaseTag": "v1.0.197",
+  "updatedAt": "2026-12-13T13:30:11.299Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1465,5 +1465,6 @@
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/DDVwpcS1/lico0021-1.jpg"
     }
-  ]
+  ],
+  "stateHash": "3e8229268521"
 }
