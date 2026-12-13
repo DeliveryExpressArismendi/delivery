@@ -1,9 +1,9 @@
 {
-  "version": 174,
-  "releaseTag": "v1.0.174",
-  "stateHash": "17c1d705ed1b",
-  "updatedAt": "2026-12-13T12:33:49.001Z",
-  "generatedAt": "2026-12-13T12:33:49.001Z",
+  "version": 175,
+  "releaseTag": "v1.0.175",
+  "stateHash": "977d67f2a440",
+  "updatedAt": "2026-12-13T12:35:43.651Z",
+  "generatedAt": "2026-12-13T12:35:43.651Z",
   "generatedBy": "github-actions-robot",
   "summary": {
     "exchangeRateBsPerUsd": 1200,
