@@ -1,7 +1,7 @@
 {
-  "version": 179,
-  "releaseTag": "v1.0.179",
-  "updatedAt": "2026-12-13T12:46:45.296Z",
+  "version": 180,
+  "releaseTag": "v1.0.180",
+  "updatedAt": "2026-12-13T12:49:05.955Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1224,7 +1224,22 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/qM9rMG02/1-Imagenes-de-Productos-2-2.png"
+    },
+    {
+      "id": "item_1797166113685",
+      "storeId": "store_1797165216103",
+      "name": "Mal Portada",
+      "category": "General",
+      "description": "",
+      "priceUsd": 6,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/5gJvnk55/images-9.jpg"
     }
   ],
-  "stateHash": "937fd4c1cb1c"
+  "stateHash": "351539a00319"
 }
