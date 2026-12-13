@@ -1,7 +1,7 @@
 {
-  "version": 178,
-  "releaseTag": "v1.0.178",
-  "updatedAt": "2026-12-13T12:45:49.155Z",
+  "version": 179,
+  "releaseTag": "v1.0.179",
+  "updatedAt": "2026-12-13T12:46:45.296Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1209,7 +1209,22 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/1fYnZyCK/0017048-licor-de-brandy-chemineaud-0-70-l-450.jpg"
+    },
+    {
+      "id": "item_1797165981968",
+      "storeId": "store_1797165216103",
+      "name": "Machito",
+      "category": "General",
+      "description": "",
+      "priceUsd": 5,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/qM9rMG02/1-Imagenes-de-Productos-2-2.png"
     }
   ],
-  "stateHash": "acb49c3d3ce4"
+  "stateHash": "937fd4c1cb1c"
 }
