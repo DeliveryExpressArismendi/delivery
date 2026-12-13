@@ -1,7 +1,7 @@
 {
-  "version": 208,
-  "releaseTag": "v1.0.208",
-  "updatedAt": "2026-12-13T13:57:14.046Z",
+  "version": 209,
+  "releaseTag": "v1.0.209",
+  "updatedAt": "2026-12-13T13:57:54.749Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1614,7 +1614,22 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/v421QXGh/001-010-004v1.jpg"
+    },
+    {
+      "id": "item_1797170250656",
+      "storeId": "store_1797165216103",
+      "name": "Bajo cero",
+      "category": "General",
+      "description": "",
+      "priceUsd": 9,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/PzTVWRz3/001-012-056-2.jpg"
     }
   ],
-  "stateHash": "2cdbbbb920fc"
+  "stateHash": "d6cd92201c81"
 }
