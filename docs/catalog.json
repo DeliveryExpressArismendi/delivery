@@ -1,7 +1,7 @@
 {
   "version": 181,
   "releaseTag": "v1.0.181",
-  "updatedAt": "2026-12-13T12:52:38.899Z",
+  "updatedAt": "2026-12-13T12:54:20.969Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1254,7 +1254,21 @@
       "stock": null,
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/hJdsKfCc/images-10.jpg"
+    },
+    {
+      "id": "item_1797166433986",
+      "storeId": "store_1797165216103",
+      "name": "Monte Carmelo",
+      "category": "General",
+      "description": "",
+      "priceUsd": 4,
+      "ingredients": [],
+      "iconKey": "licor",
+      "isPopular": false,
+      "available": true,
+      "stock": null,
+      "webUrl": "",
+      "imageUrl": "https://i.ibb.co/3y4M9kKZ/IMG-cd66c4ea-2313-43df-9740-7c00dc59bfdc.jpg"
     }
-  ],
-  "stateHash": "c1742dc83978"
+  ]
 }
