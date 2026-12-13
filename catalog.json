@@ -1,7 +1,7 @@
 {
-  "version": 167,
-  "releaseTag": "v1.0.167",
-  "updatedAt": "2026-12-12T23:01:35.230Z",
+  "version": 168,
+  "releaseTag": "v1.0.168",
+  "updatedAt": "2026-12-13T06:01:23.088Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -18,7 +18,7 @@
       {
         "id": "sched_2",
         "startTime": "22:30",
-        "endTime": "02:00",
+        "endTime": "05:00",
         "priceUsd": 2
       }
     ],
@@ -1158,5 +1158,5 @@
       "imageUrl": "https://i.ibb.co/zhpFqz3d/Screenshot-2026-11-21-21-22-01-415-com-miui-gallery-edit.jpg"
     }
   ],
-  "stateHash": "532378e819cd"
+  "stateHash": "c4374e0c972e"
 }
