@@ -1,19 +1,19 @@
 {
-  "version": 212,
-  "releaseTag": "v1.0.212",
-  "stateHash": "d6cd92201c81",
-  "updatedAt": "2026-12-19T11:52:42.587Z",
-  "generatedAt": "2026-12-19T11:52:42.587Z",
+  "version": 213,
+  "releaseTag": "v1.0.213",
+  "stateHash": "4c8a80268b46",
+  "updatedAt": "2026-12-19T12:47:32.158Z",
+  "generatedAt": "2026-12-19T12:47:32.158Z",
   "generatedBy": "github-actions-robot",
   "summary": {
     "exchangeRateBsPerUsd": 1200,
     "deliveryFeeUsd": 1,
     "whatsappPhone": "04245224500",
-    "storesTotal": 9,
-    "storesOpen": 9,
+    "storesTotal": 10,
+    "storesOpen": 10,
     "storesClosed": 0,
-    "itemsTotal": 87,
-    "itemsAvailable": 87,
+    "itemsTotal": 88,
+    "itemsAvailable": 88,
     "itemsOutOfStock": 0
   }
 }

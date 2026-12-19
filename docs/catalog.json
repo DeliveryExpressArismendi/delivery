@@ -1,7 +1,7 @@
 {
-  "version": 212,
-  "releaseTag": "v1.0.212",
-  "updatedAt": "2026-12-19T12:47:09.858Z",
+  "version": 213,
+  "releaseTag": "v1.0.213",
+  "updatedAt": "2026-12-19T12:47:32.158Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
@@ -1659,5 +1659,6 @@
       "webUrl": "",
       "imageUrl": "https://i.ibb.co/N6CS62v5/Screenshot-2026-12-19-08-43-12-283-com-miui-gallery-edit.jpg"
     }
-  ]
+  ],
+  "stateHash": "4c8a80268b46"
 }
