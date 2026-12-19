@@ -6,7 +6,7 @@
   <title>Delivery Express Arismendi</title>
   <meta name="description" content="Delivery de comida rápida con cálculo en Bolívares y Dólares a tasa del día y factura directa por WhatsApp." />
   <meta name="theme-color" content="#D32F2F" />
-  <meta name="arismendi-ui-rev" content="202612131515" />
+  <meta name="arismendi-ui-rev" content="202612190340" />
 
   <!-- PWA Manifest (Android / Desktop sobre HTTPS / GitHub Pages) -->
   <link rel="manifest" href="manifest.webmanifest" />
@@ -4395,6 +4395,172 @@
           </div>`;
       }
 
+      // Pila de navegación real para el botón físico / gesto "Atrás" del teléfono (APK y PWA web)
+      const navStack = [];
+      let activeLightboxCleanup = null;
+      const isHttpOrigin = location.protocol === 'http:' || location.protocol === 'https:';
+      let browserBackSentinelActive = false;
+
+      function snapshotCurrentRoute() {
+        return {
+          view: state.view,
+          selectedStoreId: state.selectedStoreId,
+          selectedCategory: state.selectedCategory,
+          storeSearchQuery: state.storeSearchQuery,
+          adminTab: state.adminTab,
+          homeCategoryFilter: state.homeCategoryFilter,
+          homeSearchQuery: state.homeSearchQuery,
+          scrollY: window.scrollY || window.pageYOffset || 0
+        };
+      }
+
+      function isLightboxOpen() {
+        const lb = document.getElementById('lightbox-root');
+        return Boolean(lb && lb.innerHTML.trim());
+      }
+
+      function isModalOpen() {
+        const mr = document.getElementById('modal-root');
+        return Boolean(mr && mr.innerHTML.trim());
+      }
+
+      function isGateOpen() {
+        const gr = document.getElementById('gate-root');
+        return Boolean(gr && gr.innerHTML.trim());
+      }
+
+      function canHandleBackInternally() {
+        if (isGateOpen()) return false;
+        if (isLightboxOpen() || isModalOpen()) return true;
+        if (navStack.length > 0) return true;
+        if (state.view !== 'home') return true;
+        if (state.view === 'home' && (Boolean(state.homeSearchQuery) || state.homeCategoryFilter !== 'all')) return true;
+        return false;
+      }
+
+      function syncBrowserBackSentinel() {
+        if (!isHttpOrigin || !window.history || typeof window.history.pushState !== 'function') return;
+        if (canHandleBackInternally() && !browserBackSentinelActive) {
+          try {
+            window.history.pushState({ arismendiBackGuard: true }, '', window.location.href);
+            browserBackSentinelActive = true;
+          } catch (_) {}
+        }
+      }
+
+      function pushNavSnapshot() {
+        const snap = snapshotCurrentRoute();
+        const prev = navStack[navStack.length - 1];
+        const sameAsPrev = prev &&
+          prev.view === snap.view &&
+          prev.selectedStoreId === snap.selectedStoreId &&
+          prev.adminTab === snap.adminTab &&
+          prev.homeCategoryFilter === snap.homeCategoryFilter &&
+          prev.homeSearchQuery === snap.homeSearchQuery;
+        if (!sameAsPrev) {
+          navStack.push(snap);
+          if (navStack.length > 40) navStack.shift();
+        }
+      }
+
+      function navigateToView(nextView, options = {}) {
+        const {
+          replace = false,
+          selectedStoreId,
+          selectedCategory,
+          storeSearchQuery,
+          adminTab,
+          skipScrollTop = false
+        } = options;
+
+        const changedView = nextView !== state.view ||
+          (selectedStoreId !== undefined && selectedStoreId !== state.selectedStoreId);
+
+        if (!replace && changedView) {
+          pushNavSnapshot();
+        }
+
+        if (selectedStoreId !== undefined) state.selectedStoreId = selectedStoreId;
+        if (selectedCategory !== undefined) state.selectedCategory = selectedCategory;
+        if (storeSearchQuery !== undefined) state.storeSearchQuery = storeSearchQuery;
+        if (adminTab !== undefined) state.adminTab = adminTab;
+        state.view = nextView;
+
+        if (!skipScrollTop) window.scrollTo(0, 0);
+        render();
+        syncBrowserBackSentinel();
+      }
+
+      function handleBackAction() {
+        if (isGateOpen()) return false;
+
+        if (isLightboxOpen()) {
+          if (typeof activeLightboxCleanup === 'function') {
+            const fn = activeLightboxCleanup;
+            activeLightboxCleanup = null;
+            fn();
+          } else {
+            closeProductImageViewer();
+          }
+          return true;
+        }
+
+        if (isModalOpen()) {
+          isDirectInstallModalOpen = false;
+          closeModal();
+          return true;
+        }
+
+        while (navStack.length > 0) {
+          const prev = navStack.pop();
+          if (prev.view === 'admin' && !state.isAdminUnlocked) {
+            continue;
+          }
+          state.view = prev.view || 'home';
+          state.selectedStoreId = prev.selectedStoreId || state.selectedStoreId;
+          state.selectedCategory = prev.selectedCategory || 'Todos';
+          state.storeSearchQuery = prev.storeSearchQuery || '';
+          state.adminTab = prev.adminTab || 'config';
+          state.homeCategoryFilter = prev.homeCategoryFilter || 'all';
+          state.homeSearchQuery = prev.homeSearchQuery || '';
+          render();
+          requestAnimationFrame(() => window.scrollTo(0, Number(prev.scrollY || 0)));
+          return true;
+        }
+
+        if (state.view !== 'home') {
+          state.view = 'home';
+          render();
+          window.scrollTo(0, 0);
+          return true;
+        }
+
+        if (state.homeSearchQuery || state.homeCategoryFilter !== 'all') {
+          state.homeSearchQuery = '';
+          state.homeCategoryFilter = 'all';
+          render();
+          window.scrollTo(0, 0);
+          return true;
+        }
+
+        return false;
+      }
+
+      window.__arismendiHandleBack = handleBackAction;
+
+      if (isHttpOrigin && window.history && typeof window.history.replaceState === 'function') {
+        try {
+          window.history.replaceState({ arismendiRoot: true }, '', window.location.href);
+        } catch (_) {}
+        window.addEventListener('popstate', () => {
+          browserBackSentinelActive = false;
+          const handled = handleBackAction();
+          if (handled && canHandleBackInternally()) {
+            syncBrowserBackSentinel();
+          }
+        });
+      }
+
       function render() {
         const root = document.getElementById('app');
         const routeKey = `${state.view}|${state.adminTab}|${state.selectedStoreId}|${state.selectedCategory}`;
@@ -5522,6 +5688,7 @@
         document.getElementById('modal-backdrop').addEventListener('click', (e) => {
           if (e.target.id === 'modal-backdrop') closeModal();
         });
+        syncBrowserBackSentinel();
         if (bindFn) bindFn(closeModal);
       }
 
@@ -5721,9 +5888,11 @@
               close();
               if (!isPreview) {
                 if (state.view === 'checkout') {
-                  state.view = 'home';
+                  navStack.length = 0;
+                  navigateToView('home', { replace: true });
+                } else {
+                  render();
                 }
-                render();
               }
             };
             document.getElementById('m-loyalty-ok').onclick = acknowledge;
@@ -5817,7 +5986,7 @@
               preview.textContent = val > 0 ? `Ejemplo: $5.00 = ${formatBs(5, val)}` : 'Ingresa un monto válido';
             });
             document.getElementById('m-close').onclick = close;
-            document.getElementById('m-open-admin').onclick = () => { close(); state.view = 'admin'; state.adminTab = 'config'; render(); };
+            document.getElementById('m-open-admin').onclick = () => { close(); navigateToView('admin', { adminTab: 'config' }); };
             document.getElementById('m-save-rate').onclick = async () => {
               const val = parseFloat(input.value);
               if (!val || val <= 0) return showToast('Tasa inválida');
@@ -5893,9 +6062,12 @@
         };
         const closeWithCleanup = () => {
           document.removeEventListener('keydown', onEsc);
+          if (activeLightboxCleanup === closeWithCleanup) activeLightboxCleanup = null;
           closeProductImageViewer();
         };
+        activeLightboxCleanup = closeWithCleanup;
         document.addEventListener('keydown', onEsc);
+        syncBrowserBackSentinel();
 
         const toggleZoom = () => {
           if (!imgEl) return;
@@ -6752,9 +6924,7 @@
         }
 
         const goView = (nextView) => {
-          state.view = nextView;
-          window.scrollTo(0, 0);
-          render();
+          navigateToView(nextView);
         };
         const byId = (id) => document.getElementById(id);
         if (byId('btn-quick-rate')) byId('btn-quick-rate').onclick = () => requestAdminAccess(openQuickRateModal);
@@ -6779,15 +6949,28 @@
         if (byId('btn-retry-cloud')) byId('btn-retry-cloud').onclick = triggerManualSync;
         if (byId('btn-header-checkout')) byId('btn-header-checkout').onclick = () => goView('checkout');
         if (byId('btn-open-checkout')) byId('btn-open-checkout').onclick = () => goView('checkout');
-        if (byId('btn-back-home')) byId('btn-back-home').onclick = () => goView('home');
-        if (byId('btn-back-from-checkout')) byId('btn-back-from-checkout').onclick = () => goView(state.selectedStoreId ? 'store' : 'home');
-        if (byId('btn-empty-go-home')) byId('btn-empty-go-home').onclick = () => goView('home');
+        if (byId('btn-back-home')) byId('btn-back-home').onclick = () => {
+          if (navStack.length > 0) handleBackAction();
+          else navigateToView('home', { replace: true });
+        };
+        if (byId('btn-back-from-checkout')) byId('btn-back-from-checkout').onclick = () => {
+          if (navStack.length > 0) handleBackAction();
+          else navigateToView(state.selectedStoreId ? 'store' : 'home', { replace: true });
+        };
+        if (byId('btn-empty-go-home')) byId('btn-empty-go-home').onclick = () => {
+          navStack.length = 0;
+          navigateToView('home', { replace: true });
+        };
         if (byId('btn-empty-direct-wa')) byId('btn-empty-direct-wa').onclick = () => openDirectWhatsAppRequestModal('');
-        if (byId('btn-back-from-admin')) byId('btn-back-from-admin').onclick = () => goView('home');
+        if (byId('btn-back-from-admin')) byId('btn-back-from-admin').onclick = () => {
+          if (navStack.length > 0) handleBackAction();
+          else navigateToView('home', { replace: true });
+        };
         if (byId('btn-lock-admin')) byId('btn-lock-admin').onclick = () => {
           state.isAdminUnlocked = false;
+          navStack.length = 0;
           showToast('Ajustes bloqueados');
-          goView('home');
+          navigateToView('home', { replace: true });
         };
 
         const syncCarouselVisuals = () => {
@@ -6916,13 +7099,12 @@
             if (fn === 'open_store') {
               const targetStore = state.stores.find((s) => s.id === catObj.actionValue);
               if (targetStore) {
-                state.selectedStoreId = targetStore.id;
-                state.selectedCategory = 'Todos';
-                state.storeSearchQuery = '';
-                state.view = 'store';
-                window.scrollTo(0, 0);
                 recordActivity('view_store', `Abrió ${targetStore.name} desde categoría`);
-                render();
+                navigateToView('store', {
+                  selectedStoreId: targetStore.id,
+                  selectedCategory: 'Todos',
+                  storeSearchQuery: ''
+                });
               } else {
                 showToast('El local asignado no está disponible');
               }
@@ -6939,6 +7121,7 @@
             }
             state.homeCategoryFilter = (state.homeCategoryFilter === catObj.id) ? 'all' : catObj.id;
             render();
+            syncBrowserBackSentinel();
           };
         });
 
@@ -6966,14 +7149,14 @@
           scope.querySelectorAll('[data-open-store]').forEach((el) => {
             el.onclick = (e) => {
               if (e.target.closest('[data-stop-card]')) return;
-              state.selectedStoreId = el.getAttribute('data-open-store');
-              state.selectedCategory = 'Todos';
-              state.storeSearchQuery = '';
-              state.view = 'store';
-              window.scrollTo(0, 0);
-              const st = state.stores.find((s) => s.id === state.selectedStoreId);
+              const targetStoreId = el.getAttribute('data-open-store');
+              const st = state.stores.find((s) => s.id === targetStoreId);
               if (st) recordActivity('view_store', `Abrió menú de ${st.name}`);
-              render();
+              navigateToView('store', {
+                selectedStoreId: targetStoreId,
+                selectedCategory: 'Todos',
+                storeSearchQuery: ''
+              });
             };
           });
           if (byId('btn-retry-cloud')) byId('btn-retry-cloud').onclick = triggerManualSync;
@@ -7050,6 +7233,7 @@
           const refreshHomeList = () => {
             if (homeClr) homeClr.style.display = state.homeSearchQuery ? 'inline-flex' : 'none';
             refreshHomeStoresCarousel();
+            syncBrowserBackSentinel();
           };
           homeInp.oninput = (e) => {
             state.homeSearchQuery = e.target.value || '';
@@ -7910,10 +8094,11 @@
           const item = state.menuItems.find((i) => i.id === pendingDeepLink.itemId);
           if (item) {
             pendingDeepLink = { storeId: '', itemId: '' };
-            state.selectedStoreId = item.storeId;
-            state.selectedCategory = 'Todos';
-            state.view = 'store';
-            render();
+            navigateToView('store', {
+              selectedStoreId: item.storeId,
+              selectedCategory: 'Todos',
+              storeSearchQuery: ''
+            });
             setTimeout(() => openItemCustomizerModal(item), 120);
             return;
           }
@@ -7922,10 +8107,11 @@
           const st = state.stores.find((s) => s.id === pendingDeepLink.storeId);
           if (st) {
             pendingDeepLink = { storeId: '', itemId: '' };
-            state.selectedStoreId = st.id;
-            state.selectedCategory = 'Todos';
-            state.view = 'store';
-            render();
+            navigateToView('store', {
+              selectedStoreId: st.id,
+              selectedCategory: 'Todos',
+              storeSearchQuery: ''
+            });
           }
         }
       }
