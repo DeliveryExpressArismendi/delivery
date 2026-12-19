@@ -6,7 +6,7 @@
   <title>Delivery Express Arismendi</title>
   <meta name="description" content="Delivery de comida rápida con cálculo en Bolívares y Dólares a tasa del día y factura directa por WhatsApp." />
   <meta name="theme-color" content="#D32F2F" />
-  <meta name="arismendi-ui-rev" content="202612190340" />
+  <meta name="arismendi-ui-rev" content="202612190352" />
 
   <!-- PWA Manifest (Android / Desktop sobre HTTPS / GitHub Pages) -->
   <link rel="manifest" href="manifest.webmanifest" />
@@ -4395,11 +4395,13 @@
           </div>`;
       }
 
-      // Pila de navegación real para el botón físico / gesto "Atrás" del teléfono (APK y PWA web)
+      // Pila de navegación real 1-a-1 para el botón físico / gesto "Atrás" del teléfono (APK y PWA web)
       const navStack = [];
       let activeLightboxCleanup = null;
       const isHttpOrigin = location.protocol === 'http:' || location.protocol === 'https:';
-      let browserBackSentinelActive = false;
+      let currentBrowserDepth = 0;
+      let suppressNextPopstateCount = 0;
+      let historyReconcileTimer = null;
 
       function snapshotCurrentRoute() {
         return {
@@ -4429,23 +4431,65 @@
         return Boolean(gr && gr.innerHTML.trim());
       }
 
+      function hasHomeFilterActive() {
+        return state.view === 'home' && (Boolean(state.homeSearchQuery) || state.homeCategoryFilter !== 'all');
+      }
+
+      function getExpectedBrowserDepth() {
+        const baseHomeFiltered = Boolean(
+          navStack.length > 0 &&
+          navStack[0].view === 'home' &&
+          (navStack[0].homeSearchQuery || navStack[0].homeCategoryFilter !== 'all')
+        );
+        const homeFilterDepth = (navStack.length === 0 && hasHomeFilterActive()) || baseHomeFiltered ? 1 : 0;
+        return navStack.length +
+          homeFilterDepth +
+          (isModalOpen() ? 1 : 0) +
+          (isLightboxOpen() ? 1 : 0);
+      }
+
       function canHandleBackInternally() {
         if (isGateOpen()) return false;
         if (isLightboxOpen() || isModalOpen()) return true;
         if (navStack.length > 0) return true;
         if (state.view !== 'home') return true;
-        if (state.view === 'home' && (Boolean(state.homeSearchQuery) || state.homeCategoryFilter !== 'all')) return true;
+        if (hasHomeFilterActive()) return true;
         return false;
       }
 
-      function syncBrowserBackSentinel() {
+      function syncBrowserHistoryPush() {
         if (!isHttpOrigin || !window.history || typeof window.history.pushState !== 'function') return;
-        if (canHandleBackInternally() && !browserBackSentinelActive) {
+        const expected = getExpectedBrowserDepth();
+        while (currentBrowserDepth < expected) {
+          const nextDepth = currentBrowserDepth + 1;
           try {
-            window.history.pushState({ arismendiBackGuard: true }, '', window.location.href);
-            browserBackSentinelActive = true;
-          } catch (_) {}
+            window.history.pushState({ arismendiDepth: nextDepth }, '', window.location.href);
+            currentBrowserDepth = nextDepth;
+          } catch (_) {
+            break;
+          }
         }
+      }
+
+      function scheduleBrowserHistoryReconcile() {
+        if (!isHttpOrigin || !window.history || typeof window.history.go !== 'function') return;
+        if (historyReconcileTimer) clearTimeout(historyReconcileTimer);
+        historyReconcileTimer = setTimeout(() => {
+          historyReconcileTimer = null;
+          const expected = getExpectedBrowserDepth();
+          if (currentBrowserDepth > expected) {
+            const delta = expected - currentBrowserDepth;
+            suppressNextPopstateCount += 1;
+            currentBrowserDepth = expected;
+            try {
+              window.history.go(delta);
+            } catch (_) {
+              suppressNextPopstateCount = Math.max(0, suppressNextPopstateCount - 1);
+            }
+          } else if (currentBrowserDepth < expected) {
+            syncBrowserHistoryPush();
+          }
+        }, 0);
       }
 
       function pushNavSnapshot() {
@@ -4488,26 +4532,30 @@
 
         if (!skipScrollTop) window.scrollTo(0, 0);
         render();
-        syncBrowserBackSentinel();
+        if (replace) {
+          scheduleBrowserHistoryReconcile();
+        } else {
+          syncBrowserHistoryPush();
+        }
       }
 
-      function handleBackAction() {
+      function handleBackAction(fromBrowserPop = false) {
         if (isGateOpen()) return false;
 
         if (isLightboxOpen()) {
           if (typeof activeLightboxCleanup === 'function') {
             const fn = activeLightboxCleanup;
             activeLightboxCleanup = null;
-            fn();
+            fn(fromBrowserPop);
           } else {
-            closeProductImageViewer();
+            closeProductImageViewer(fromBrowserPop);
           }
           return true;
         }
 
         if (isModalOpen()) {
           isDirectInstallModalOpen = false;
-          closeModal();
+          closeModal(fromBrowserPop);
           return true;
         }
 
@@ -4525,6 +4573,7 @@
           state.homeSearchQuery = prev.homeSearchQuery || '';
           render();
           requestAnimationFrame(() => window.scrollTo(0, Number(prev.scrollY || 0)));
+          if (!fromBrowserPop) scheduleBrowserHistoryReconcile();
           return true;
         }
 
@@ -4532,6 +4581,7 @@
           state.view = 'home';
           render();
           window.scrollTo(0, 0);
+          if (!fromBrowserPop) scheduleBrowserHistoryReconcile();
           return true;
         }
 
@@ -4540,24 +4590,30 @@
           state.homeCategoryFilter = 'all';
           render();
           window.scrollTo(0, 0);
+          if (!fromBrowserPop) scheduleBrowserHistoryReconcile();
           return true;
         }
 
         return false;
       }
 
-      window.__arismendiHandleBack = handleBackAction;
+      window.__arismendiHandleBack = () => handleBackAction(false);
 
       if (isHttpOrigin && window.history && typeof window.history.replaceState === 'function') {
         try {
-          window.history.replaceState({ arismendiRoot: true }, '', window.location.href);
+          window.history.replaceState({ arismendiDepth: 0 }, '', window.location.href);
         } catch (_) {}
-        window.addEventListener('popstate', () => {
-          browserBackSentinelActive = false;
-          const handled = handleBackAction();
-          if (handled && canHandleBackInternally()) {
-            syncBrowserBackSentinel();
+        window.addEventListener('popstate', (event) => {
+          const stDepth = event && event.state && typeof event.state.arismendiDepth === 'number'
+            ? event.state.arismendiDepth
+            : Math.max(0, currentBrowserDepth - 1);
+          if (suppressNextPopstateCount > 0) {
+            suppressNextPopstateCount -= 1;
+            currentBrowserDepth = stDepth;
+            return;
           }
+          currentBrowserDepth = stDepth;
+          handleBackAction(true);
         });
       }
 
@@ -5688,13 +5744,14 @@
         document.getElementById('modal-backdrop').addEventListener('click', (e) => {
           if (e.target.id === 'modal-backdrop') closeModal();
         });
-        syncBrowserBackSentinel();
-        if (bindFn) bindFn(closeModal);
+        syncBrowserHistoryPush();
+        if (bindFn) bindFn(() => closeModal(false));
       }
 
-      function closeModal() {
+      function closeModal(fromBrowserPop = false) {
         document.body.style.overflow = '';
         document.getElementById('modal-root').innerHTML = '';
+        if (!fromBrowserPop) scheduleBrowserHistoryReconcile();
       }
 
       let isDirectInstallModalOpen = false;
@@ -6001,17 +6058,23 @@
         );
       }
 
-      function closeProductImageViewer() {
+      function closeProductImageViewer(fromBrowserPop = false) {
         const lbRoot = document.getElementById('lightbox-root');
         if (lbRoot) lbRoot.innerHTML = '';
         if (!document.getElementById('modal-root')?.innerHTML.trim() && !document.getElementById('gate-root')?.innerHTML.trim()) {
           document.body.style.overflow = '';
         }
+        if (!fromBrowserPop) scheduleBrowserHistoryReconcile();
       }
 
       function openProductImageViewer(item, fromCustomizerModal = false) {
         const lbRoot = document.getElementById('lightbox-root');
         if (!lbRoot || !item) return;
+        if (typeof activeLightboxCleanup === 'function') {
+          const prevCleanup = activeLightboxCleanup;
+          activeLightboxCleanup = null;
+          prevCleanup(true);
+        }
         const rate = state.config.exchangeRateBsPerUsd;
         const store = state.stores.find((s) => s.id === item.storeId);
         const canOrder = (!store || store.isOpen !== false) && isItemAvailable(item);
@@ -6060,14 +6123,14 @@
         const onEsc = (e) => {
           if (e.key === 'Escape') closeWithCleanup();
         };
-        const closeWithCleanup = () => {
+        const closeWithCleanup = (fromBrowserPop = false) => {
           document.removeEventListener('keydown', onEsc);
           if (activeLightboxCleanup === closeWithCleanup) activeLightboxCleanup = null;
-          closeProductImageViewer();
+          closeProductImageViewer(fromBrowserPop);
         };
         activeLightboxCleanup = closeWithCleanup;
         document.addEventListener('keydown', onEsc);
-        syncBrowserBackSentinel();
+        syncBrowserHistoryPush();
 
         const toggleZoom = () => {
           if (!imgEl) return;
@@ -6085,16 +6148,16 @@
           };
         }
         if (zoomBtn) zoomBtn.onclick = toggleZoom;
-        document.getElementById('lb-close').onclick = closeWithCleanup;
-        document.getElementById('lb-btn-close').onclick = closeWithCleanup;
+        document.getElementById('lb-close').onclick = () => closeWithCleanup(false);
+        document.getElementById('lb-btn-close').onclick = () => closeWithCleanup(false);
         stageEl.onclick = (e) => {
-          if (e.target.id === 'lb-stage') closeWithCleanup();
+          if (e.target.id === 'lb-stage') closeWithCleanup(false);
         };
         document.getElementById('lb-backdrop').onclick = (e) => {
-          if (e.target.id === 'lb-backdrop') closeWithCleanup();
+          if (e.target.id === 'lb-backdrop') closeWithCleanup(false);
         };
         document.getElementById('lb-btn-order').onclick = () => {
-          closeWithCleanup();
+          closeWithCleanup(false);
           if (!fromCustomizerModal && canOrder) {
             openItemCustomizerModal(item);
           }
@@ -7121,7 +7184,7 @@
             }
             state.homeCategoryFilter = (state.homeCategoryFilter === catObj.id) ? 'all' : catObj.id;
             render();
-            syncBrowserBackSentinel();
+            scheduleBrowserHistoryReconcile();
           };
         });
 
@@ -7129,6 +7192,7 @@
           byId('btn-home-cat-all').onclick = () => {
             state.homeCategoryFilter = 'all';
             render();
+            scheduleBrowserHistoryReconcile();
           };
         }
 
@@ -7233,7 +7297,7 @@
           const refreshHomeList = () => {
             if (homeClr) homeClr.style.display = state.homeSearchQuery ? 'inline-flex' : 'none';
             refreshHomeStoresCarousel();
-            syncBrowserBackSentinel();
+            scheduleBrowserHistoryReconcile();
           };
           homeInp.oninput = (e) => {
             state.homeSearchQuery = e.target.value || '';
