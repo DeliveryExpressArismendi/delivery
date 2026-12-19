@@ -1,7 +1,7 @@
 {
-  "version": 210,
-  "releaseTag": "v1.0.210",
-  "updatedAt": "2026-12-13T15:21:00.614Z",
+  "version": 211,
+  "releaseTag": "v1.0.211",
+  "updatedAt": "2026-12-19T11:42:46.184Z",
   "config": {
     "id": "business_config",
     "exchangeRateBsPerUsd": 1200,
